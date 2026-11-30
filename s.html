@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lode-Code</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;700&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --display: "Fraunces", Georgia, serif;
+      --body: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+      --code: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+      --signal: #FF6A2B;
+      --moss: #7DA58A;
+      --forest: #0E1A14;
+      --paper: #EEF0E6;
+      --mist: #C9D3C7;
+      --panel: #132319;
+      --line: rgb(201 211 199 / 0.12);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      isolation: isolate;
+      background-color: var(--forest);
+      background-image:
+        linear-gradient(rgb(125 165 138 / 0.15) 1px, transparent 1px),
+        linear-gradient(90deg, rgb(125 165 138 / 0.15) 1px, transparent 1px);
+      background-size: 70px 50px;
+      color: var(--paper);
+      font-family: var(--body);
+      line-height: 1.6;
+    }
+
+    /* Soft breathing glow behind the content */
+    .glow {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background: radial-gradient(circle at 50% 50%,
+        rgb(125 165 138 / 0.22) 0%,
+        rgb(125 165 138 / 0.06) 35%,
+        transparent 65%);
+      animation: breathe 8s ease-in-out infinite;
+    }
+
+    @keyframes breathe {
+      0%, 100% { transform: scale(1); opacity: 0.6; }
+      50%      { transform: scale(1.08); opacity: 1; }
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      padding: 0 1.5rem;
+      background: var(--forest);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .logo { font-family: var(--code); font-size: 1.1rem; }
+
+    .wrap {
+      width: min(1100px, 100% - 3rem);
+      margin-inline: auto;
+      padding-block: 3rem 5rem;
+    }
+
+    .intro {
+      font-size: 1.15rem;
+      color: var(--mist);
+      max-width: 60ch;
+      margin: 0 0 3rem;
+    }
+
+    /* Hero: card1 on the left, transparent demos on the right. Wraps when space is short. */
+    .hero {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      align-items: flex-start;
+      margin-bottom: 3rem;
+    }
+
+    .card1 {
+      flex: 1 1 320px;
+      max-width: 520px;
+      padding: 2rem;
+      border-radius: 10px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      box-shadow: 0 10px 30px rgb(0 0 0 / 0.5);
+    }
+
+    /* Right side: no background, no border, at most half a screen (8in) */
+    .demos {
+      flex: 1 1 320px;
+      max-width: min(100%, 8in);
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    .demo-title {
+      font-family: var(--display);
+      font-size: 1.15rem;
+      margin: 0 0 0.25rem;
+    }
+
+    .demo-text {
+      margin: 0 0 0.75rem;
+      color: var(--mist);
+      font-size: 0.9rem;
+    }
+
+    .track {
+      position: relative;
+      height: 22px;
+      border-bottom: 1px dashed rgb(201 211 199 / 0.25);
+      margin-bottom: 0.5rem;
+    }
+
+    .dot {
+      position: absolute;
+      top: 50%;
+      left: 0;
+      width: 12px;
+      height: 12px;
+      margin-top: -6px;
+      border-radius: 50%;
+      background: var(--signal);
+      animation: run 2s var(--ease, linear) infinite alternate;
+    }
+
+    @keyframes run {
+      from { left: 0; }
+      to   { left: calc(100% - 12px); }
+    }
+
+    .caption {
+      display: block;
+      font-family: var(--code);
+      font-size: 0.8rem;
+      color: var(--mist);
+      margin-bottom: 0.75rem;
+    }
+
+    .origin-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2.5rem;
+      align-items: flex-end;
+      padding-top: 0.5rem;
+    }
+
+    .origin-item { display: flex; flex-direction: column; gap: 0.5rem; }
+
+    .sq-demo {
+      width: 44px;
+      height: 44px;
+      border: 1px solid var(--moss);
+      animation: spin 3s linear infinite;
+    }
+
+    .sq-center { transform-origin: center; }
+    .sq-corner { transform-origin: top left; }
+
+    .card-title {
+      font-family: var(--display);
+      font-size: 1.6rem;
+      margin: 0 0 0.75rem;
+    }
+
+    .card-text {
+      margin: 0 0 1rem;
+      color: var(--mist);
+    }
+
+    .hint {
+      font-family: var(--code);
+      font-size: 0.9rem;
+      color: var(--signal);
+      margin: 0 0 1.5rem;
+    }
+
+    .btn {
+      font-family: var(--code);
+      font-size: 0.95rem;
+      padding: 0.7rem 1.2rem;
+      border: none;
+      border-radius: 6px;
+      background: var(--signal);
+      color: var(--forest);
+      font-weight: 500;
+      cursor: pointer;
+      align-self: flex-start;
+      transition: filter 0.2s;
+    }
+
+    .btn:hover { filter: brightness(1.12); }
+
+    .btn:focus-visible {
+      outline: 2px solid var(--paper);
+      outline-offset: 3px;
+    }
+
+    .example { margin-top: 2rem; }
+
+    .example p { color: var(--mist); margin: 0 0 1rem; }
+
+    pre {
+      margin: 0;
+      padding: 1.25rem;
+      border-radius: 8px;
+      background: #0A120E;
+      border: 1px solid var(--line);
+      overflow-x: auto;
+    }
+
+    code {
+      font-family: var(--code);
+      font-size: 0.9rem;
+      line-height: 1.7;
+      color: var(--mist);
+    }
+
+    /* Lab cards: same layout, each with a different ability */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+      gap: 1.5rem;
+    }
+
+    .lab-card {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      padding: 1.5rem;
+      border-radius: 10px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      box-shadow: 0 10px 30px rgb(0 0 0 / 0.5);
+    }
+
+    .title-row {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .title-row h2 {
+      font-family: var(--display);
+      font-size: 1.3rem;
+      margin: 0;
+    }
+
+    .icon {
+      width: 20px;
+      height: 20px;
+      flex: 0 0 auto;
+      color: var(--signal);
+    }
+
+    .stage {
+      position: relative;
+      height: 180px;
+      overflow: hidden;
+    }
+
+    /* Pendulum */
+    .pendulum-stage { border-top: 2px solid var(--moss); }
+
+    .rod {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      width: 2px;
+      height: 140px;
+      margin-left: -1px;
+      background: var(--mist);
+      transform-origin: top center;
+      animation: swing 2s ease-in-out infinite alternate;
+    }
+
+    .rod.spin { animation: spin 1s linear infinite; }
+
+    .bob {
+      position: absolute;
+      bottom: -16px;
+      left: 50%;
+      width: 32px;
+      height: 32px;
+      margin-left: -16px;
+      border-radius: 50%;
+      background: var(--signal);
+      box-shadow: 0 0 16px rgb(255 106 43 / 0.5);
+    }
+
+    @keyframes swing {
+      from { transform: rotate(-30deg); }
+      to   { transform: rotate(30deg); }
+    }
+
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+
+    /* Bounce */
+    .ball {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      width: 36px;
+      height: 36px;
+      margin-left: -18px;
+      border-radius: 50%;
+      background: var(--signal);
+    }
+
+    .ball.play { animation: bounce 0.9s ease-out 1; }
+
+    @keyframes bounce {
+      0%   { transform: translateY(0); }
+      40%  { transform: translateY(-90px); }
+      70%  { transform: translateY(0); }
+      85%  { transform: translateY(-20px); }
+      100% { transform: translateY(0); }
+    }
+
+    /* Pulse */
+    .square {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 56px;
+      height: 56px;
+      margin: -28px 0 0 -28px;
+      border-radius: 8px;
+      background: var(--moss);
+    }
+
+    .square.play { animation: pulse 1s ease-in-out 1; }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50%      { transform: scale(1.35); opacity: 0.6; }
+    }
+
+    /* Color shift */
+    .swatch {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 56px;
+      height: 56px;
+      margin: -28px 0 0 -28px;
+      border-radius: 8px;
+      background: var(--signal);
+    }
+
+    .swatch.play { animation: hue 1.6s linear 1; }
+
+    @keyframes hue {
+      from { filter: hue-rotate(0deg); }
+      to   { filter: hue-rotate(360deg); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="glow" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <span class="logo">&lt;/&gt; Lode-Code</span>
+  </header>
+
+  <main class="wrap">
+    <p class="intro">
+      This is an example of a simple website. Lode-Code provides endless samples of code that you can either practice with or copy.
+    </p>
+
+    <section class="hero">
+      <article class="card1">
+        <h2 class="card-title">This is a card</h2>
+        <p class="card-text">
+          A card is a UI component that groups related information into a visually distinct container.
+        </p>
+        <p class="hint">Click the button to see how it is created.</p>
+        <button class="btn" id="showBtn" type="button" aria-expanded="false" aria-controls="example">Show me how</button>
+
+        <section class="example" id="example" hidden>
+          <p>A card can be created using a &lt;div&gt; element:</p>
+          <pre><code>&lt;div class="card"&gt;
+  Your content here
+&lt;/div&gt;
+
+.card {
+  display: flex;
+  background-color: black;
+  color: white;
+  padding: 24px;
+  border: none;
+  border-radius: 8px;
+}</code></pre>
+        </section>
+      </article>
+
+      <div class="demos">
+        <figure class="demo" style="margin:0">
+          <h3 class="demo-title">Easing</h3>
+          <p class="demo-text">Same distance, same time. Only the timing curve changes how the dot moves.</p>
+          <div class="track"><span class="dot" style="--ease: linear"></span></div>
+          <span class="caption">linear</span>
+          <div class="track"><span class="dot" style="--ease: ease-in-out"></span></div>
+          <span class="caption">ease-in-out</span>
+          <div class="track"><span class="dot" style="--ease: ease-out"></span></div>
+          <span class="caption">ease-out</span>
+        </figure>
+
+        <figure class="demo" style="margin:0">
+          <h3 class="demo-title">Transform origin</h3>
+          <p class="demo-text">Both squares rotate the same way. The origin point decides where the turn happens.</p>
+          <div class="origin-row">
+            <div class="origin-item">
+              <div class="sq-demo sq-center"></div>
+              <span class="caption">center</span>
+            </div>
+            <div class="origin-item">
+              <div class="sq-demo sq-corner"></div>
+              <span class="caption">top left</span>
+            </div>
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <section class="cards">
+      <article class="lab-card">
+        <div class="title-row">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+          <h2>Simple pendulum</h2>
+        </div>
+        <p class="card-text">A rod turns around its top point. The swing runs on its own.</p>
+        <div class="stage pendulum-stage" aria-hidden="true">
+          <div class="rod" id="rod"><div class="bob"></div></div>
+        </div>
+        <button class="btn" type="button" data-target=".rod" data-replay="spin">Spin</button>
+      </article>
+
+      <article class="lab-card">
+        <div class="title-row">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+          <h2>Bounce</h2>
+        </div>
+        <p class="card-text">A ball rises and falls. Each keyframe sets the height at a point in time.</p>
+        <div class="stage" aria-hidden="true">
+          <div class="ball"></div>
+        </div>
+        <button class="btn" type="button" data-target=".ball" data-replay="play">Bounce</button>
+      </article>
+
+      <article class="lab-card">
+        <div class="title-row">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+          <h2>Pulse</h2>
+        </div>
+        <p class="card-text">Scale and opacity change together. Transform and opacity are cheap for the browser to animate.</p>
+        <div class="stage" aria-hidden="true">
+          <div class="square"></div>
+        </div>
+        <button class="btn" type="button" data-target=".square" data-replay="play">Pulse</button>
+      </article>
+
+      <article class="lab-card">
+        <div class="title-row">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+          <h2>Color shift</h2>
+        </div>
+        <p class="card-text">A filter rotates every color around the color wheel, one full turn.</p>
+        <div class="stage" aria-hidden="true">
+          <div class="swatch"></div>
+        </div>
+        <button class="btn" type="button" data-target=".swatch" data-replay="play">Shift</button>
+      </article>
+    </section>
+  </main>
+
+  <script>
+    // Show or hide the example
+    const showBtn = document.getElementById("showBtn");
+    const example = document.getElementById("example");
+
+    if (showBtn && example) {
+      showBtn.addEventListener("click", () => {
+        const isHidden = example.hidden;
+        example.hidden = !isHidden;
+        showBtn.setAttribute("aria-expanded", String(isHidden));
+        showBtn.textContent = isHidden ? "Hide example" : "Show me how";
+      });
+    }
+
+    // Restart an animation: remove the class, force a reflow, add it back
+    document.querySelectorAll("[data-replay]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const scope = btn.closest(".lab-card") || document;
+        const el = scope.querySelector(btn.dataset.target);
+        const cls = btn.dataset.replay;
+        if (!el) return;
+        el.classList.remove(cls);
+        void el.offsetWidth;
+        el.classList.add(cls);
+      });
+    });
+  </script>
+</body>
+</html>

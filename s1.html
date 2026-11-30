@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lode-Code · Line background</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;700&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --display: "Fraunces", Georgia, serif;
+      --body: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+      --code: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+      --signal: #FF6A2B;
+      --forest: #0E1A14;
+      --paper: #EEF0E6;
+      --mist: #C9D3C7;
+      --moss: rgb(125 165 138 / 0.22);
+      --line: rgb(201 211 199 / 0.14);
+    }
+
+    * { box-sizing: border-box; }
+    html { background: var(--forest); scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--paper);
+      font-family: var(--body);
+      line-height: 1.6;
+    }
+
+    /* ---------- Background layer: fixed, behind everything ---------- */
+
+    .bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      overflow: hidden;
+      background: var(--forest);
+    }
+
+    /* Each layer starts hidden. The stages turn them on. */
+    .layer {
+      position: absolute;
+      inset: -100px;
+      opacity: 0;
+      transition: opacity 0.8s ease, background-size 0.8s ease;
+    }
+
+    /* Stage 1: horizontal lines. A top-to-bottom gradient makes one line per tile. */
+    .h-lines {
+      background-image: linear-gradient(var(--moss) 1px, transparent 1px);
+      background-size: 100% 40px;
+    }
+    html.s1 .h-lines { opacity: 1; }
+
+    /* Stage 2: vertical lines. A left-to-right gradient makes one line per tile. */
+    .v-lines {
+      background-image: linear-gradient(90deg, var(--moss) 1px, transparent 1px);
+      background-size: 40px 100%;
+    }
+    html.s2 .v-lines { opacity: 1; }
+
+    /* Stage 3: the spacing grows. Both layers change to 64px so they stay aligned. */
+    html.s3 .h-lines { background-size: 100% 64px; }
+    html.s3 .v-lines { background-size: 64px 100%; }
+
+    /* Stage 4: the grid drifts. The end value equals the tile size from stage 3. */
+    html.s4 .h-lines,
+    html.s4 .v-lines {
+      animation: grid-drift 6s linear infinite;
+    }
+
+    @keyframes grid-drift {
+      from { background-position: 0 0; }
+      to   { background-position: 64px 64px; }
+    }
+
+    /* ---------- Top bar ---------- */
+
+    .topbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 10;
+      height: 56px;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 0 1.25rem;
+      background: var(--forest);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .logo { font-family: var(--code); font-size: 1.05rem; }
+
+    .stage-label {
+      margin-left: auto;
+      font-family: var(--code);
+      font-size: 0.85rem;
+      color: var(--mist);
+    }
+
+    /* ---------- Content ---------- */
+
+    main {
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 96px 1.25rem 4rem;
+    }
+
+    .step {
+      min-height: 90vh;
+      display: flex;
+      align-items: center;
+    }
+
+    .panel {
+      width: 100%;
+      padding: 1.5rem;
+      background: rgb(14 26 20 / 0.8);
+      backdrop-filter: blur(6px);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      opacity: 0.3;
+      transform: translateY(12px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+
+    .step.in .panel { opacity: 1; transform: none; }
+
+    .kicker {
+      margin: 0 0 0.25rem;
+      font-family: var(--code);
+      font-size: 0.8rem;
+      color: var(--signal);
+    }
+
+    h2 {
+      font-family: var(--display);
+      font-size: 1.6rem;
+      margin: 0 0 0.75rem;
+    }
+
+    p { margin: 0 0 1rem; color: var(--mist); }
+
+    pre {
+      margin: 0;
+      padding: 1rem 1.1rem;
+      background: #0A120E;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow-x: auto;
+    }
+
+    code {
+      font-family: var(--code);
+      font-size: 0.85rem;
+      line-height: 1.7;
+      color: var(--mist);
+      white-space: pre;
+    }
+
+    /* Reduced motion: stop the drift and the fades */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="bg" aria-hidden="true">
+    <div class="layer h-lines"></div>
+    <div class="layer v-lines"></div>
+  </div>
+
+  <header class="topbar">
+    <span class="logo">&lt;/&gt; Lode-Code</span>
+    <span class="stage-label" id="label">Stage 0 · Plain</span>
+  </header>
+
+  <main>
+    <section class="step" data-k="0">
+      <div class="panel">
+        <p class="kicker">Stage 0</p>
+        <h2>A plain background</h2>
+        <p>One solid color, nothing else.</p>
+        <pre><code>html { background: #0E1A14; }</code></pre>
+      </div>
+    </section>
+
+    <section class="step" data-k="1">
+      <div class="panel">
+        <p class="kicker">Stage 1</p>
+        <h2>Horizontal lines</h2>
+        <p>A linear gradient that goes from top to bottom makes a line at the top of each tile. Repeating the tile down the page gives horizontal lines.</p>
+        <pre><code>background-image: linear-gradient(
+  rgb(125 165 138 / 0.22) 1px, transparent 1px);
+background-size: 100% 40px;</code></pre>
+      </div>
+    </section>
+
+    <section class="step" data-k="2">
+      <div class="panel">
+        <p class="kicker">Stage 2</p>
+        <h2>Vertical lines</h2>
+        <p>Turning the gradient 90 degrees (<code>90deg</code>) moves the line to the left edge of each tile. Stacking this layer on the horizontal one makes a grid.</p>
+        <pre><code>background-image: linear-gradient(90deg,
+  rgb(125 165 138 / 0.22) 1px, transparent 1px);
+background-size: 40px 100%;</code></pre>
+      </div>
+    </section>
+
+    <section class="step" data-k="3">
+      <div class="panel">
+        <p class="kicker">Stage 3</p>
+        <h2>The spacing grows</h2>
+        <p>background-size sets how big each tile is. Both layers change to 64px, so the lines stay lined up with each other.</p>
+        <pre><code>html.s3 .h-lines { background-size: 100% 64px; }
+html.s3 .v-lines { background-size: 64px 100%; }</code></pre>
+      </div>
+    </section>
+
+    <section class="step" data-k="4">
+      <div class="panel">
+        <p class="kicker">Stage 4</p>
+        <h2>The grid drifts</h2>
+        <p>An animation moves background-position over one full tile. The end value is 64px, the tile size from stage 3, so when the loop restarts, nothing jumps.</p>
+        <pre><code>@keyframes grid-drift {
+  from { background-position: 0 0; }
+  to   { background-position: 64px 64px; }
+}
+html.s4 .h-lines,
+html.s4 .v-lines {
+  animation: grid-drift 6s linear infinite;
+}</code></pre>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const labels = [
+      "Stage 0 · Plain",
+      "Stage 1 · Horizontal lines",
+      "Stage 2 · Vertical lines",
+      "Stage 3 · Spacing grows",
+      "Stage 4 · Grid drifts"
+    ];
+    const root = document.documentElement;
+    const label = document.getElementById("label");
+
+    // Turns on every stage up to k. Earlier stages stay on.
+    function setStage(k) {
+      for (let i = 1; i <= 4; i++) {
+        root.classList.toggle("s" + i, i <= k);
+      }
+      label.textContent = labels[k];
+    }
+
+    // The section nearest the middle of the screen decides the stage
+    const stageObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) setStage(Number(entry.target.dataset.k));
+      });
+    }, { rootMargin: "-45% 0px -45% 0px" });
+
+    // Each section fades in as it enters the screen
+    const fadeObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => entry.target.classList.toggle("in", entry.isIntersecting));
+    }, { threshold: 0.2 });
+
+    document.querySelectorAll(".step").forEach(section => {
+      stageObserver.observe(section);
+      fadeObserver.observe(section);
+    });
+
+    setStage(0);
+  </script>
+</body>
+</html>

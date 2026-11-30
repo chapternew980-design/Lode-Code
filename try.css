@@ -1,0 +1,275 @@
+
+:root {
+    --background: #0B1120;
+    --cards: #151F32;
+    --secondary: #263449;
+    --borders: #334155;
+    --accent: #60A5FA;
+    --text: #E2E8F0;
+    --muted: #94A3B8;
+    --success: #34D399;
+    --font: 'Inter', sans-serif;
+    --code-font: 'JetBrains Mono', monospace;
+    --grid: #334155;
+    --line: #60A5FA;
+    --line-2: #38BDF8;
+    --highlight: #BFDBFE;
+    --bg: #0F172A;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    
+    background: var(--background);
+    color: var(--text);
+    font-family: var(--font);
+}
+
+/* Shared navigation */
+
+.nav {
+    position: sticky;
+    margin: 0;
+    height: 60px;
+    color: var(color);
+    font-family: var(--font);
+    background-color: var(--cards);
+    
+}
+
+.nav h1 {
+    position: relative;
+    margin: 0;
+    font-size: 25px;
+    font-weight: 500;
+}
+
+.nav::after {
+    content: "";
+    display: block;
+    height: 1px;
+    width: 80%;
+    background-color: var(--borders);
+    margin: 20px auto 0;
+}
+
+/* Shared sidebar */
+
+#toggle {
+    position: fixed;
+    display: none;
+    top: 73px;
+    left: 0;
+    z-index: 200;
+    background-color: var(--cards);
+    color: var(--muted);
+    width: 250px;
+    height: 100vh;
+    border: 1px solid var(--borders);
+    color: var(--muted);
+}
+
+/* Screens */
+
+.screen {
+    width: 100%;
+}
+
+.lessons-screen {
+    display: none;
+}
+
+/* Welcome screen */
+
+.welcome {
+    position: relative;
+    top: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+}
+
+.welcome-content {
+    position: relative;
+    left: 120px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    height: 300px;
+    width: 550px;
+    background-color: var(--cards);
+    border: 2px dashed var(--borders);
+    padding: 40px;
+}
+
+.welcome-content h1 {
+    position: relative;
+    margin: 0 0 12px;
+    color: var(--text);
+    font-size: 32px;
+    font-weight: 500;
+}
+
+.welcome-content p {
+    line-height: 1.7;
+    margin: 0 0 24px;
+}
+
+.check {
+    color: var(--line);
+}
+
+.welcome-content button {
+    position: absolute;
+    right: 20px;
+    bottom: 17px;
+    background: transparent;
+    color: var(--highlight);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 10px 20px;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.welcome-content button:hover {
+    background: rgba(96, 165, 250, .15);
+}
+
+.welcome-content button:active {
+    transform: scale(.98);
+}
+
+.welcome-visual {
+    flex: 0 0 40%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.svg {
+    position: relative;
+    width: 100%;
+    max-width: 520px;
+    top: 5px;
+    height: auto;
+    object-fit: contain;
+}
+
+.welcome-visual.hidden {
+    display: none;
+}
+
+/* Lessons */
+
+.container {
+    color: var(--muted);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.container h1 {
+    position: relative;
+    top: 30px;
+    left: 300px;
+    font-family: var(--font);
+    color: var(--text);
+}
+
+.container p {
+    position: relative;
+    top: 30px;
+    left: 300px;
+}
+
+.card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    top: 100px;
+    left: 300px;
+    width: 500px;
+    height: 60px;
+    padding-left: 10%;
+    justify-content: center;
+    color: var(--text);
+    border: 1px solid var(--borders);
+    background-color: var(--cards);
+}
+
+/* Individual lessons */
+
+.lessons {
+    display: none;
+    position: relative;
+    font-family: var(--font);
+    color: var(--muted);
+    left: 280px;
+    height: 100vh;
+    border-top: 1px solid var(--borders);
+    border-left: 1px solid var(--borders);
+}
+
+
+#html1{
+    position: relative;
+
+}
+#html1 h1{
+    position: relative;
+    right: 9px;
+}
+#css2,
+#javascript3 {
+    display: none;
+    position: relative;
+    background-color: #0B1120;
+    padding: 50px;
+}
+
+/* Responsive */
+
+@media (max-width: 700px) {
+
+    .welcome {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .welcome-content {
+        left: 0;
+        width: 100%;
+        max-width: 550px;
+    }
+
+    .welcome-visual {
+        width: 100%;
+        flex: none;
+    }
+
+    .svg {
+        max-width: 300px;
+    }
+
+    .container h1 {
+        left: 0;
+    }
+
+    .container p {
+        left: 0;
+    }
+
+    .card {
+        left: 0;
+        right: 30px;
+        width: 100%;
+    }
+}
