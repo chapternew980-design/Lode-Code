@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Learn HTML</title>
+<link rel="stylesheet" href="claude.css">
+</head>
+<body>
+
+<section id="cards-view">
+  <p class="par">Start building something real. Learn by writing code, experimenting, and seeing your results come to life!</p>
+  <h1 class="page-heading">Html lessons</h1>
+  <div id="cards" class="cards"></div>
+</section>
+
+<section id="ide" hidden>
+  <header class="nav">
+    <button id="toggle-sb" class="nb" type="button">Menu</button>
+    <button id="back" class="nb" type="button">&larr; Lessons</button>
+    <span id="meter" class="meter" aria-live="polite"><span id="m-pct">0%</span></span>
+    <button id="next" class="nb next" type="button" disabled>Next &rarr;</button>
+    <button id="run" class="nb run" type="button" aria-pressed="false">Run</button>
+  </header>
+
+  <div id="work" class="work">
+    <aside id="sb" class="sb">
+      <h2 id="sb-title" class="sb-title"></h2>
+      <div id="sb-types" class="chips"></div>
+      <ol id="timeline" class="timeline"></ol>
+    </aside>
+    <div id="sb-split" class="splitter v" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+    <section id="main" class="main wide">
+      <div id="editor" class="editor">
+        <div id="gutter" class="gutter"></div>
+        <div class="code-area">
+          <pre id="ov" aria-hidden="true"></pre>
+          <textarea id="ta" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" aria-label="Code editor"></textarea>
+        </div>
+      </div>
+      <div id="live-split" class="splitter v" role="separator" aria-label="Resize live preview" hidden></div>
+      <div id="live" class="live" hidden>
+        <iframe id="preview" title="Live preview" sandbox="allow-scripts"></iframe>
+      </div>
+    </section>
+  </div>
+</section>
+
+<script src="claude.js"></script>
+</body>
+</html>
