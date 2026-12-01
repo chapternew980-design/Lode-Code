@@ -802,6 +802,19 @@ $('previewBtn').addEventListener('click', () => setPreview(!previewOn));
 $('newBtn').addEventListener('click', createNote);
 $('newName').addEventListener('keydown', e => { if (e.key === 'Enter') createNote(); });
 
+// Returns the key only if the PIN matches the notebook's check value, otherwise null.
+async function verifyPin(pin) {
+  const r = await api(META);
+  if (!r.ok) return null;
+  const meta = JSON.parse(dec.decode(unb64((await r.json()).content)));
+  const key = await deriveKey(pin, unb64(meta.salt));
+  try {
+    return (await open(key, meta.check)) === 'notebook-ok' ? key : null;
+  } catch {
+    return null;
+  }
+}
+
 async function createNote() {
   const folder = folderSlug($('newFolder').value) || $('folderSelect').value;
   const base = fileSlug($('newName').value) || 'untitled';
@@ -819,10 +832,15 @@ async function createNote() {
   const pin = await askPin(`Enter your PIN to create "${base}".`);
   if (!pin) return;
 
+  setStatus('Checking PIN');
+  const key = await verifyPin(pin);
+  if (!key) {
+    setStatus('That PIN is not correct for this notebook.', 'err');
+    return;
+  }
+
   setStatus('Creating');
   try {
-    const salt = session.salt;
-    const key = await deriveKey(pin, salt);
     const lang = langFor(base);
     const box = await seal(key, JSON.stringify({ lang, text: '' }));
     const r = await api(notePath(folder, name), {
