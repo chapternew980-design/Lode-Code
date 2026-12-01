@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notebook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #E7EAE6; --panel: #F3F5F2; --white: #FFFFFF; --ink: #1D2622;
+  --muted: #66716B; --line: #C9D0CB; --accent: #2E6A57; --accent-deep: #25594A;
+  --danger: #9A3B2E;
+  --serif: 'Source Serif 4', Georgia, serif;
+  --sans: 'IBM Plex Sans', system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body { background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 15px; }
+button, input, select { font: inherit; }
+.hidden { display: none !important; }
+
+.gate { min-height: 100%; display: grid; place-items: center; padding: 24px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 32px; width: min(440px, 100%); }
+.card h1 { font-family: var(--serif); font-weight: 600; font-size: 28px; margin: 0 0 8px; }
+.card p { color: var(--muted); margin: 0 0 16px; line-height: 1.55; font-size: 14px; }
+.card label { display: block; font-size: 13px; color: var(--muted); margin: 14px 0 6px; }
+input, select {
+  width: 100%; padding: 10px 12px; border: 1px solid var(--line); border-radius: 4px;
+  background: var(--white); color: var(--ink);
+}
+input:focus, select:focus, button:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.btn {
+  margin-top: 20px; width: 100%; padding: 11px; border: 0; border-radius: 4px;
+  background: var(--accent); color: var(--white); cursor: pointer; font-weight: 500;
+}
+.btn:hover { background: var(--accent-deep); }
+.err-line { color: var(--danger); font-size: 13px; min-height: 18px; margin-top: 10px; }
+
+.app { display: grid; grid-template-columns: 260px 1fr; height: 100%; }
+aside { background: var(--panel); border-right: 1px solid var(--line); display: flex; flex-direction: column; min-height: 0; }
+aside header { padding: 22px 18px 12px; font-family: var(--serif); font-size: 21px; font-weight: 600; }
+.block { padding: 0 14px 12px; display: grid; gap: 6px; }
+.block .row { display: flex; gap: 6px; }
+.block input, .block select { padding: 8px 10px; font-size: 14px; }
+.block .row button {
+  padding: 8px 12px; border: 0; border-radius: 4px; background: var(--accent);
+  color: var(--white); cursor: pointer; white-space: nowrap;
+}
+.block .row button:hover { background: var(--accent-deep); }
+.small { font-size: 12px; color: var(--muted); }
+.files { overflow: auto; flex: 1; padding: 6px 8px 12px; border-top: 1px solid var(--line); }
+.file {
+  display: block; width: 100%; padding: 9px 10px; border: 0; border-radius: 4px;
+  background: none; color: var(--ink); text-align: left; cursor: pointer;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.file:hover { background: #E1E6E2; }
+.file.active { background: var(--white); box-shadow: inset 3px 0 0 var(--accent); }
+.side-foot {
+  padding: 12px 18px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted);
+  display: flex; justify-content: space-between; align-items: center; gap: 8px;
+}
+.link { background: none; border: 0; color: var(--muted); cursor: pointer; padding: 0; text-decoration: underline; font-size: 13px; }
+
+main { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+.bar {
+  display: flex; align-items: center; gap: 14px; padding: 14px 40px; min-height: 60px;
+  border-bottom: 1px solid var(--line); background: var(--paper);
+}
+.title { font-family: var(--serif); font-size: 20px; font-weight: 600; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.status { font-size: 13px; color: var(--muted); white-space: nowrap; }
+.status.ok { color: var(--accent); }
+.status.err { color: var(--danger); }
+.ghost { background: none; border: 1px solid transparent; color: var(--danger); cursor: pointer; font-size: 13px; padding: 6px 8px; border-radius: 4px; }
+.ghost:hover { border-color: var(--danger); }
+.write { flex: 1; min-height: 0; overflow: auto; display: flex; }
+.empty { margin: auto; text-align: center; color: var(--muted); max-width: 340px; line-height: 1.6; padding: 24px; }
+.empty strong { display: block; font-family: var(--serif); font-size: 22px; color: var(--ink); font-weight: 600; margin-bottom: 8px; }
+textarea {
+  display: block; width: min(720px, 100%); height: 100%; min-height: 100%;
+  margin: 0 auto; padding: 40px 40px 120px; border: 0; background: transparent; resize: none;
+  font-family: var(--serif); font-size: 18px; line-height: 1.75; color: var(--ink); outline: none;
+}
+
+@media (max-width: 720px) {
+  .app { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
+  aside { max-height: 46vh; border-right: 0; border-bottom: 1px solid var(--line); }
+  .bar { padding: 12px 18px; }
+  textarea { padding: 24px 20px 120px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+
+<section id="landing" class="gate">
+  <div class="card">
+    <h1>Notebook</h1>
+    <p>Your notes are encrypted in your private GitHub repository. Only your PIN can open them.</p>
+    <button class="btn" id="openBtn" type="button">Open notebook</button>
+  </div>
+</section>
+
+<section id="gate" class="gate hidden">
+  <form id="setupForm" class="card hidden">
+    <h1>Set up this browser</h1>
+    <p>Paste a GitHub token once. It is encrypted with your PIN and stored only in this browser. After this, you only need the PIN.</p>
+    <label for="token">GitHub token</label>
+    <input id="token" type="password" autocomplete="off" required>
+    <p class="small" style="margin-top:6px">Make it a fine-grained token limited to the notes repository, with Contents set to Read and write.</p>
+    <label for="pin">Choose a PIN (6 or more characters)</label>
+    <input id="pin" type="password" minlength="6" autocomplete="new-password" required>
+    <label for="pin2">Repeat the PIN</label>
+    <input id="pin2" type="password" minlength="6" autocomplete="new-password" required>
+    <button class="btn" type="submit">Connect</button>
+    <div class="err-line" id="setupErr"></div>
+    <p class="small" style="margin:12px 0 0"><button class="link" id="backA" type="button">Back</button></p>
+  </form>
+
+  <form id="unlockForm" class="card hidden">
+    <h1>Enter your PIN</h1>
+    <p>Your notes stay locked until you enter it.</p>
+    <label for="unlockPin">PIN</label>
+    <input id="unlockPin" type="password" autocomplete="current-password" required>
+    <button class="btn" type="submit">Unlock</button>
+    <div class="err-line" id="unlockErr"></div>
+    <p class="small" style="margin:12px 0 0"><button class="link" id="forget" type="button">Forget this browser</button> <button class="link" id="backB" type="button">Back</button></p>
+  </form>
+</section>
+
+<div id="app" class="app hidden">
+  <aside>
+    <header>Notebook</header>
+    <div class="block">
+      <label class="small" for="folderSelect">Folder</label>
+      <select id="folderSelect" aria-label="Folder"></select>
+    </div>
+    <div class="block">
+      <label class="small" for="newFolder">Create a note</label>
+      <input id="newFolder" list="folderList" placeholder="Folder (new or existing)" autocomplete="off">
+      <datalist id="folderList"></datalist>
+      <div class="row">
+        <input id="newName" placeholder="Note name" autocomplete="off" aria-label="Note name">
+        <button id="newBtn" type="button">Create</button>
+      </div>
+    </div>
+    <nav class="files" id="files" aria-label="Notes"></nav>
+    <div class="side-foot">
+      <span id="count">0 notes</span>
+      <button class="link" id="lock" type="button">Lock</button>
+    </div>
+  </aside>
+
+  <main>
+    <div class="bar">
+      <div class="title" id="title">Notebook</div>
+      <div class="status" id="status" role="status" aria-live="polite"></div>
+      <button class="ghost hidden" id="del" type="button">Delete</button>
+    </div>
+    <div class="write">
+      <div class="empty" id="empty">
+        <strong>Nothing open yet</strong>
+        Pick a folder and a note on the left, or create a new one. Your writing saves as you type.
+      </div>
+      <textarea id="editor" class="hidden" placeholder="Start writing" aria-label="Note text"></textarea>
+    </div>
+  </main>
+</div>
+
+<script>
+const KEY = 'notebook.v2';
+const BRANCH = 'notes';   // notes live on their own branch so saves don't redeploy the site
+const SITE = (() => {
+  const owner = location.hostname.split('.')[0];
+  const first = location.pathname.split('/').filter(Boolean)[0];
+  return { repo: `${owner}/${first || owner + '.github.io'}` };
+})();
+const $ = id => document.getElementById(id);
+const enc = new TextEncoder();
+const dec = new TextDecoder();
+
+let cfg = load();          // { repo, salt, vault: { iv, data } }
+let session = null;        // { repo, token, key } kept in memory only
+let folders = [];
+let notes = [];            // notes in the selected folder
+let current = null;        // { folder, name, sha }
+let dirty = false;
+let saving = false;
+let saveTimer = null;
+
+/* ---------- Utilities ---------- */
+
+function load() {
+  try { return JSON.parse(localStorage.getItem(KEY)); } catch { return null; }
+}
+function b64(bytes) {
+  let s = '';
+  for (const b of bytes) s += String.fromCharCode(b);
+  return btoa(s);
+}
+function unb64(str) {
+  return Uint8Array.from(atob(str.replace(/\s/g, '')), c => c.charCodeAt(0));
+}
+function b64Text(text) { return b64(enc.encode(text)); }
+function randomBytes(n) { return crypto.getRandomValues(new Uint8Array(n)); }
+function encodePath(p) { return p.split('/').map(encodeURIComponent).join('/'); }
+function slug(s) {
+  return s.trim().toLowerCase().replace(/[^a-z0-9 _-]/g, '').trim().replace(/\s+/g, '-').slice(0, 60);
+}
+function setStatus(text, kind = '') {
+  const s = $('status');
+  s.textContent = text;
+  s.className = 'status' + (kind ? ' ' + kind : '');
+}
+function showGate(which) {
+  $('landing').classList.add('hidden');
+  $('gate').classList.remove('hidden');
+  $('app').classList.add('hidden');
+  $('setupForm').classList.toggle('hidden', which !== 'setup');
+  $('unlockForm').classList.toggle('hidden', which !== 'unlock');
+}
+function showLanding() {
+  $('gate').classList.add('hidden');
+  $('app').classList.add('hidden');
+  $('landing').classList.remove('hidden');
+}
+
+/* ---------- Encryption ---------- */
+
+async function deriveKey(pin, salt) {
+  const base = await crypto.subtle.importKey('raw', enc.encode(pin), 'PBKDF2', false, ['deriveKey']);
+  return crypto.subtle.deriveKey(
+    { name: 'PBKDF2', salt, iterations: 310000, hash: 'SHA-256' },
+    base,
+    { name: 'AES-GCM', length: 256 },
+    false,
+    ['encrypt', 'decrypt']
+  );
+}
+async function seal(key, text) {
+  const iv = randomBytes(12);
+  const ct = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, enc.encode(text));
+  return { iv: b64(iv), data: b64(new Uint8Array(ct)) };
+}
+async function open(key, box) {
+  const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: unb64(box.iv) }, key, unb64(box.data));
+  return dec.decode(pt);
+}
+
+/* ---------- GitHub API ---------- */
+
+function api(path, opts = {}, s = session) {
+  let url = `https://api.github.com/repos/${s.repo}/contents/${path}`;
+  let body = opts.body;
+  if (!opts.method || opts.method === 'GET') {
+    url += (url.includes('?') ? '&' : '?') + 'ref=' + BRANCH;
+  } else {
+    body = JSON.stringify({ ...JSON.parse(body), branch: BRANCH });
+  }
+  return fetch(url, {
+    ...opts,
+    body,
+    headers: {
+      'Accept': 'application/vnd.github+json',
+      'X-GitHub-Api-Version': '2022-11-28',
+      'Authorization': `Bearer ${s.token}`,
+      'Content-Type': 'application/json',
+      ...(opts.headers || {})
+    }
+  });
+}
+async function ensureBranch(c) {
+  const h = {
+    'Accept': 'application/vnd.github+json',
+    'X-GitHub-Api-Version': '2022-11-28',
+    'Authorization': `Bearer ${c.token}`
+  };
+  const base = `https://api.github.com/repos/${c.repo}`;
+  const repoRes = await fetch(base, { headers: h });
+  if (!repoRes.ok) return { ok: false, status: repoRes.status };
+  const defaultBranch = (await repoRes.json()).default_branch;
+
+  const existing = await fetch(`${base}/git/ref/heads/${BRANCH}`, { headers: h });
+  if (existing.ok) return { ok: true };
+
+  const main = await fetch(`${base}/git/ref/heads/${defaultBranch}`, { headers: h });
+  if (!main.ok) return { ok: false, status: main.status, empty: true };
+  const sha = (await main.json()).object.sha;
+
+  const make = await fetch(`${base}/git/refs`, {
+    method: 'POST',
+    headers: { ...h, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ ref: `refs/heads/${BRANCH}`, sha })
+  });
+  return { ok: make.ok || make.status === 422, status: make.status };
+}
+
+async function explain(r) {
+  const messages = {
+    401: 'GitHub rejected the token. Choose "Forget this browser" and set it up again.',
+    403: 'The token cannot access this repository, or GitHub rate limits were reached.',
+    404: 'Repository or folder not found. Check the repository name and token access.',
+    409: 'The note changed elsewhere. Try again.',
+    422: 'GitHub refused that change. Try again in a moment.'
+  };
+  return messages[r.status] || `GitHub returned an error (${r.status}).`;
+}
+
+/* ---------- Landing, setup, unlock ---------- */
+
+$('openBtn').addEventListener('click', () => {
+  if (cfg) {
+    $('unlockErr').textContent = '';
+    showGate('unlock');
+    $('unlockPin').focus();
+  } else {
+    $('setupErr').textContent = '';
+    showGate('setup');
+    $('token').focus();
+  }
+});
+$('backA').addEventListener('click', showLanding);
+$('backB').addEventListener('click', showLanding);
+
+$('setupForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  $('setupErr').textContent = '';
+  const token = $('token').value.trim();
+  const pin = $('pin').value;
+  const repo = SITE.repo;
+  if (pin !== $('pin2').value) {
+    $('setupErr').textContent = 'The two PINs do not match.';
+    return;
+  }
+
+  $('setupErr').textContent = 'Connecting...';
+  const check = await ensureBranch({ repo, token });
+  if (!check.ok) {
+    $('setupErr').textContent = check.empty
+      ? 'This repository has no files yet. Upload index.html first.'
+      : check.status === 401 ? 'GitHub rejected the token.'
+      : check.status === 403 || check.status === 404 ? 'The token cannot access this repository.'
+      : `GitHub returned an error (${check.status}).`;
+    return;
+  }
+
+  const salt = randomBytes(16);
+  const key = await deriveKey(pin, salt);
+  cfg = { repo, salt: b64(salt), vault: await seal(key, token) };
+  localStorage.setItem(KEY, JSON.stringify(cfg));
+
+  session = { repo, token, key };
+  $('token').value = '';
+  $('pin').value = '';
+  $('pin2').value = '';
+  await startApp();
+});
+
+$('unlockForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  $('unlockErr').textContent = 'Unlocking...';
+  try {
+    const key = await deriveKey($('unlockPin').value, unb64(cfg.salt));
+    const token = await open(key, cfg.vault);
+    session = { repo: SITE.repo, token, key };
+    $('unlockPin').value = '';
+    $('unlockErr').textContent = '';
+    await startApp();
+  } catch {
+    $('unlockErr').textContent = 'That PIN is not correct.';
+  }
+});
+
+$('forget').addEventListener('click', () => {
+  if (!confirm('Remove the saved token from this browser? Your notes stay on GitHub.')) return;
+  localStorage.removeItem(KEY);
+  location.reload();
+});
+
+$('lock').addEventListener('click', async () => {
+  if (dirty) await save();
+  session = null;
+  current = null;
+  folders = [];
+  notes = [];
+  $('editor').value = '';
+  $('editor').classList.add('hidden');
+  $('empty').classList.remove('hidden');
+  $('del').classList.add('hidden');
+  $('title').textContent = 'Notebook';
+  $('app').classList.add('hidden');
+  showGate('unlock');
+});
+
+/* ---------- App ---------- */
+
+async function startApp() {
+  $('gate').classList.add('hidden');
+  $('app').classList.remove('hidden');
+  setStatus('');
+  await refreshFolders();
+  if (folders.length) await loadNotes($('folderSelect').value || folders[0]);
+  else renderNotes();
+}
+
+async function refreshFolders() {
+  try {
+    const r = await api('notes');
+    if (r.status === 404) {
+      folders = [];
+    } else if (!r.ok) {
+      throw new Error(await explain(r));
+    } else {
+      folders = (await r.json()).filter(x => x.type === 'dir').map(x => x.name).sort();
+    }
+    const sel = $('folderSelect');
+    const previous = sel.value;
+    sel.replaceChildren();
+    for (const f of folders) {
+      const o = document.createElement('option');
+      o.value = f;
+      o.textContent = f;
+      sel.appendChild(o);
+    }
+    if (previous && folders.includes(previous)) sel.value = previous;
+    const dl = $('folderList');
+    dl.replaceChildren();
+    for (const f of folders) {
+      const o = document.createElement('option');
+      o.value = f;
+      dl.appendChild(o);
+    }
+  } catch (err) {
+    setStatus(err.message, 'err');
+  }
+}
+
+async function loadNotes(folder) {
+  notes = [];
+  if (folder) {
+    try {
+      const r = await api('notes/' + encodePath(folder));
+      if (r.ok) {
+        notes = (await r.json())
+          .filter(x => x.type === 'file' && x.name.endsWith('.json'))
+          .sort((a, b) => a.name.localeCompare(b.name));
+      } else if (r.status !== 404) {
+        setStatus(await explain(r), 'err');
+      }
+    } catch {
+      setStatus('Network error. Check your connection.', 'err');
+    }
+  }
+  renderNotes();
+}
+
+function renderNotes() {
+  const box = $('files');
+  box.replaceChildren();
+  for (const n of notes) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    const isCurrent = current && current.name === n.name && current.folder === $('folderSelect').value;
+    b.className = 'file' + (isCurrent ? ' active' : '');
+    b.textContent = n.name.replace(/\.json$/, '');
+    b.title = n.name;
+    b.addEventListener('click', () => openNote(n.name));
+    box.appendChild(b);
+  }
+  $('count').textContent = `${notes.length} note${notes.length === 1 ? '' : 's'}`;
+}
+
+$('folderSelect').addEventListener('change', async () => {
+  if (dirty) await save();
+  await loadNotes($('folderSelect').value);
+});
+
+function showEditor(on) {
+  $('editor').classList.toggle('hidden', !on);
+  $('empty').classList.toggle('hidden', on);
+  $('del').classList.toggle('hidden', !on);
+}
+
+async function openNote(name) {
+  const folder = $('folderSelect').value;
+  if (dirty) await save();
+  setStatus('Loading');
+  try {
+    const r = await api('notes/' + encodePath(folder) + '/' + encodeURIComponent(name));
+    if (!r.ok) {
+      setStatus(await explain(r), 'err');
+      return;
+    }
+    const j = await r.json();
+    const box = JSON.parse(dec.decode(unb64(j.content)));
+    const text = await open(session.key, box);
+    current = { folder, name, sha: j.sha };
+    $('editor').value = text;
+    dirty = false;
+    $('title').textContent = `${folder} / ${name.replace(/\.json$/, '')}`;
+    showEditor(true);
+    renderNotes();
+    setStatus('All changes saved', 'ok');
+    $('editor').focus();
+  } catch {
+    setStatus('Could not decrypt this note. The PIN may have changed.', 'err');
+  }
+}
+
+function notePath() {
+  return 'notes/' + encodePath(current.folder) + '/' + encodeURIComponent(current.name);
+}
+
+function scheduleSave(ms = 1500) {
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(save, ms);
+}
+
+async function save() {
+  clearTimeout(saveTimer);
+  if (!current || !dirty || saving) return;
+  saving = true;
+
+  const target = { ...current };
+  const text = $('editor').value;
+  const body = JSON.stringify(await seal(session.key, text));
+  const put = sha => api(notePath(), {
+    method: 'PUT',
+    body: JSON.stringify({
+      message: `Update ${target.folder}/${target.name}`,
+      content: b64Text(body),
+      ...(sha ? { sha } : {})
+    })
+  });
+
+  setStatus('Saving');
+  let r = await put(target.sha);
+
+  if (!r.ok && (r.status === 409 || r.status === 422)) {
+    const latest = await api(notePath());
+    if (latest.ok) r = await put((await latest.json()).sha);
+  }
+
+  saving = false;
+
+  if (!r.ok) {
+    setStatus(await explain(r), 'err');
+    return;
+  }
+
+  const j = await r.json();
+  if (current && current.name === target.name && current.folder === target.folder) {
+    current.sha = j.content.sha;
+  }
+
+  if ($('editor').value === text) {
+    dirty = false;
+    setStatus('All changes saved', 'ok');
+  } else {
+    dirty = true;
+    scheduleSave(800);
+  }
+}
+
+$('editor').addEventListener('input', () => {
+  if (!current) return;
+  dirty = true;
+  setStatus('Editing');
+  scheduleSave();
+});
+
+$('newBtn').addEventListener('click', createNote);
+$('newName').addEventListener('keydown', e => { if (e.key === 'Enter') createNote(); });
+
+async function createNote() {
+  const folder = slug($('newFolder').value) || $('folderSelect').value;
+  const base = slug($('newName').value) || 'untitled';
+  if (!folder) {
+    setStatus('Type a folder name to start', 'err');
+    return;
+  }
+  const name = base + '.json';
+
+  if (dirty) await save();
+
+  if (folders.includes(folder) && notes.some(n => n.name === name)) {
+    setStatus('A note with that name already exists in this folder', 'err');
+    return;
+  }
+
+  setStatus('Creating');
+  const body = JSON.stringify(await seal(session.key, ''));
+  const path = 'notes/' + encodePath(folder) + '/' + encodeURIComponent(name);
+  const r = await api(path, {
+    method: 'PUT',
+    body: JSON.stringify({ message: `Create ${folder}/${name}`, content: b64Text(body) })
+  });
+
+  if (!r.ok) {
+    setStatus(await explain(r), 'err');
+    return;
+  }
+
+  $('newName').value = '';
+  $('newFolder').value = '';
+  await refreshFolders();
+  $('folderSelect').value = folder;
+  await loadNotes(folder);
+  await openNote(name);
+}
+
+$('del').addEventListener('click', async () => {
+  if (!current || !confirm(`Delete "${current.name.replace(/\.json$/, '')}"? This removes it from GitHub.`)) return;
+  clearTimeout(saveTimer);
+  dirty = false;
+  const r = await api(notePath(), {
+    method: 'DELETE',
+    body: JSON.stringify({ message: `Delete ${current.folder}/${current.name}`, sha: current.sha })
+  });
+  if (!r.ok) {
+    setStatus(await explain(r), 'err');
+    return;
+  }
+  current = null;
+  $('editor').value = '';
+  $('title').textContent = 'Notebook';
+  showEditor(false);
+  await loadNotes($('folderSelect').value);
+  setStatus('Deleted');
+});
+
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden && dirty) save();
+});
+window.addEventListener('beforeunload', e => {
+  if (dirty) {
+    e.preventDefault();
+    e.returnValue = '';
+  }
+});
+</script>
+</body>
+</html>
