@@ -6,7 +6,9 @@
 <title>Notebook</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
 <style>
 :root {
   --paper: #E7EAE6; --panel: #F3F5F2; --white: #FFFFFF; --ink: #1D2622;
@@ -14,6 +16,7 @@
   --danger: #9A3B2E;
   --serif: 'Source Serif 4', Georgia, serif;
   --sans: 'IBM Plex Sans', system-ui, sans-serif;
+  --mono: 'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace;
 }
 * { box-sizing: border-box; }
 html, body { height: 100%; margin: 0; }
@@ -37,6 +40,17 @@ input:focus, select:focus, button:focus-visible, textarea:focus-visible { outlin
 }
 .btn:hover { background: var(--accent-deep); }
 .err-line { color: var(--danger); font-size: 13px; min-height: 18px; margin-top: 10px; }
+.small { font-size: 12px; color: var(--muted); }
+.link { background: none; border: 0; color: var(--muted); cursor: pointer; padding: 0; text-decoration: underline; font-size: 13px; }
+
+dialog { border: 1px solid var(--line); border-radius: 6px; padding: 28px; background: var(--panel); color: var(--ink); width: min(380px, calc(100% - 32px)); }
+dialog::backdrop { background: rgba(29, 38, 34, 0.35); }
+dialog h2 { font-family: var(--serif); font-weight: 600; font-size: 22px; margin: 0 0 8px; }
+dialog p { color: var(--muted); font-size: 14px; margin: 0 0 12px; line-height: 1.5; }
+.dlg-actions { display: flex; gap: 8px; margin-top: 18px; }
+.dlg-actions button { flex: 1; padding: 10px; border-radius: 4px; cursor: pointer; border: 1px solid var(--line); background: var(--white); color: var(--ink); }
+.dlg-actions button.primary { background: var(--accent); color: var(--white); border-color: var(--accent); }
+.dlg-actions button.primary:hover { background: var(--accent-deep); }
 
 .app { display: grid; grid-template-columns: 260px 1fr; height: 100%; }
 aside { background: var(--panel); border-right: 1px solid var(--line); display: flex; flex-direction: column; min-height: 0; }
@@ -49,7 +63,6 @@ aside header { padding: 22px 18px 12px; font-family: var(--serif); font-size: 21
   color: var(--white); cursor: pointer; white-space: nowrap;
 }
 .block .row button:hover { background: var(--accent-deep); }
-.small { font-size: 12px; color: var(--muted); }
 .files { overflow: auto; flex: 1; padding: 6px 8px 12px; border-top: 1px solid var(--line); }
 .file {
   display: block; width: 100%; padding: 9px 10px; border: 0; border-radius: 4px;
@@ -62,33 +75,58 @@ aside header { padding: 22px 18px 12px; font-family: var(--serif); font-size: 21
   padding: 12px 18px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted);
   display: flex; justify-content: space-between; align-items: center; gap: 8px;
 }
-.link { background: none; border: 0; color: var(--muted); cursor: pointer; padding: 0; text-decoration: underline; font-size: 13px; }
 
 main { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
 .bar {
-  display: flex; align-items: center; gap: 14px; padding: 14px 40px; min-height: 60px;
-  border-bottom: 1px solid var(--line); background: var(--paper);
+  display: flex; align-items: center; gap: 12px; padding: 12px 32px; min-height: 60px;
+  border-bottom: 1px solid var(--line); background: var(--paper); flex-wrap: wrap;
 }
-.title { font-family: var(--serif); font-size: 20px; font-weight: 600; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.title { font-family: var(--serif); font-size: 20px; font-weight: 600; flex: 1; min-width: 120px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .status { font-size: 13px; color: var(--muted); white-space: nowrap; }
 .status.ok { color: var(--accent); }
 .status.err { color: var(--danger); }
-.ghost { background: none; border: 1px solid transparent; color: var(--danger); cursor: pointer; font-size: 13px; padding: 6px 8px; border-radius: 4px; }
-.ghost:hover { border-color: var(--danger); }
-.write { flex: 1; min-height: 0; overflow: auto; display: flex; }
+.bar select { width: auto; padding: 6px 8px; font-size: 13px; }
+.ghost {
+  background: none; border: 1px solid var(--line); color: var(--ink); cursor: pointer;
+  font-size: 13px; padding: 6px 10px; border-radius: 4px;
+}
+.ghost:hover { border-color: var(--accent); }
+.ghost.danger { color: var(--danger); border-color: transparent; }
+.ghost.danger:hover { border-color: var(--danger); }
+
+.stage { flex: 1; min-height: 0; display: flex; overflow: hidden; }
 .empty { margin: auto; text-align: center; color: var(--muted); max-width: 340px; line-height: 1.6; padding: 24px; }
 .empty strong { display: block; font-family: var(--serif); font-size: 22px; color: var(--ink); font-weight: 600; margin-bottom: 8px; }
-textarea {
-  display: block; width: min(720px, 100%); height: 100%; min-height: 100%;
-  margin: 0 auto; padding: 40px 40px 120px; border: 0; background: transparent; resize: none;
-  font-family: var(--serif); font-size: 18px; line-height: 1.75; color: var(--ink); outline: none;
+
+.editorWrap {
+  position: relative; flex: 1; min-width: 0; min-height: 0; display: grid;
+  max-width: 800px; width: 100%; margin: 0 auto;
+}
+.editorWrap.split { max-width: none; margin: 0; }
+.editorWrap > * { grid-area: 1 / 1; }
+.editorWrap pre, .editorWrap textarea {
+  margin: 0; border: 0; width: 100%; height: 100%; box-sizing: border-box;
+  padding: 36px 40px 120px; font-family: var(--serif); font-size: 18px; line-height: 1.75;
+  white-space: pre-wrap; overflow-wrap: break-word; tab-size: 4; background: transparent;
+}
+.editorWrap.code pre, .editorWrap.code textarea { font-family: var(--mono); font-size: 14px; line-height: 1.65; }
+.editorWrap pre { overflow: hidden; pointer-events: none; color: var(--ink); }
+.editorWrap pre code { font: inherit; background: transparent; padding: 0; display: block; }
+.editorWrap pre code.hljs { background: transparent; padding: 0; }
+.editorWrap textarea { color: transparent; caret-color: var(--ink); resize: none; outline: none; overflow: auto; }
+.editorWrap textarea::selection { background: rgba(46, 106, 87, 0.25); }
+
+#preview {
+  flex: 1; min-width: 0; border: 0; border-left: 1px solid var(--line); background: var(--white);
 }
 
 @media (max-width: 720px) {
   .app { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
   aside { max-height: 46vh; border-right: 0; border-bottom: 1px solid var(--line); }
-  .bar { padding: 12px 18px; }
-  textarea { padding: 24px 20px 120px; }
+  .bar { padding: 10px 16px; }
+  .editorWrap pre, .editorWrap textarea { padding: 24px 20px 120px; }
+  .stage { flex-direction: column; }
+  #preview { border-left: 0; border-top: 1px solid var(--line); }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
@@ -98,7 +136,7 @@ textarea {
 <section id="landing" class="gate">
   <div class="card">
     <h1>Notebook</h1>
-    <p>Your notes are encrypted in your private GitHub repository. Only your PIN can open them.</p>
+    <p>Your notes are encrypted in your private GitHub repository. Each note asks for your PIN when you open it.</p>
     <button class="btn" id="openBtn" type="button">Open notebook</button>
   </div>
 </section>
@@ -106,11 +144,11 @@ textarea {
 <section id="gate" class="gate hidden">
   <form id="setupForm" class="card hidden">
     <h1>Set up this browser</h1>
-    <p>Paste a GitHub token once. It is encrypted with your PIN and stored only in this browser. After this, you only need the PIN.</p>
+    <p>Paste a GitHub token. It is encrypted with your PIN and stored only in this browser. If your notebook already exists, use the same PIN you set before.</p>
     <label for="token">GitHub token</label>
     <input id="token" type="password" autocomplete="off" required>
-    <p class="small" style="margin-top:6px">Make it a fine-grained token limited to the notes repository, with Contents set to Read and write.</p>
-    <label for="pin">Choose a PIN (6 or more characters)</label>
+    <p class="small" style="margin-top:6px">Use a fine-grained token limited to this repository, with Contents set to Read and write.</p>
+    <label for="pin">PIN (6 or more characters)</label>
     <input id="pin" type="password" minlength="6" autocomplete="new-password" required>
     <label for="pin2">Repeat the PIN</label>
     <input id="pin2" type="password" minlength="6" autocomplete="new-password" required>
@@ -121,14 +159,27 @@ textarea {
 
   <form id="unlockForm" class="card hidden">
     <h1>Enter your PIN</h1>
-    <p>Your notes stay locked until you enter it.</p>
+    <p>Unlocks this browser. You will also be asked for the PIN each time you open a note.</p>
     <label for="unlockPin">PIN</label>
     <input id="unlockPin" type="password" autocomplete="current-password" required>
     <button class="btn" type="submit">Unlock</button>
     <div class="err-line" id="unlockErr"></div>
-    <p class="small" style="margin:12px 0 0"><button class="link" id="forget" type="button">Forget this browser</button> <button class="link" id="backB" type="button">Back</button></p>
+    <p class="small" style="margin:12px 0 0"><button class="link" id="forget" type="button">Forget this browser</button> &nbsp; <button class="link" id="backB" type="button">Back</button></p>
   </form>
 </section>
+
+<dialog id="pinDialog">
+  <form id="pinForm" method="dialog">
+    <h2>Enter your PIN</h2>
+    <p id="dlgMsg"></p>
+    <input id="dlgPin" type="password" autocomplete="current-password" aria-label="PIN" required>
+    <div class="err-line" id="dlgErr"></div>
+    <div class="dlg-actions">
+      <button type="button" id="dlgCancel">Cancel</button>
+      <button type="submit" class="primary">Open</button>
+    </div>
+  </form>
+</dialog>
 
 <div id="app" class="app hidden">
   <aside>
@@ -138,18 +189,18 @@ textarea {
       <select id="folderSelect" aria-label="Folder"></select>
     </div>
     <div class="block">
-      <label class="small" for="newFolder">Create a note</label>
+      <label class="small" for="newFolder">New note</label>
       <input id="newFolder" list="folderList" placeholder="Folder (new or existing)" autocomplete="off">
       <datalist id="folderList"></datalist>
       <div class="row">
-        <input id="newName" placeholder="Note name" autocomplete="off" aria-label="Note name">
+        <input id="newName" placeholder="file name, e.g. app.js" autocomplete="off" aria-label="File name">
         <button id="newBtn" type="button">Create</button>
       </div>
     </div>
     <nav class="files" id="files" aria-label="Notes"></nav>
     <div class="side-foot">
       <span id="count">0 notes</span>
-      <button class="link" id="lock" type="button">Lock</button>
+      <button class="link" id="lock" type="button">Lock now</button>
     </div>
   </aside>
 
@@ -157,38 +208,62 @@ textarea {
     <div class="bar">
       <div class="title" id="title">Notebook</div>
       <div class="status" id="status" role="status" aria-live="polite"></div>
-      <button class="ghost hidden" id="del" type="button">Delete</button>
+      <select id="langSelect" class="hidden" aria-label="Language"></select>
+      <button class="ghost hidden" id="previewBtn" type="button">Live preview</button>
+      <button class="ghost danger hidden" id="del" type="button">Delete</button>
     </div>
-    <div class="write">
+    <div class="stage" id="stage">
       <div class="empty" id="empty">
         <strong>Nothing open yet</strong>
-        Pick a folder and a note on the left, or create a new one. Your writing saves as you type.
+        Pick a folder and a note on the left, or create one. You will be asked for your PIN each time you open a note.
       </div>
-      <textarea id="editor" class="hidden" placeholder="Start writing" aria-label="Note text"></textarea>
+      <div class="editorWrap hidden" id="wrap">
+        <pre id="hl" aria-hidden="true"><code id="hlCode"></code></pre>
+        <textarea id="editor" spellcheck="false" aria-label="Note text"></textarea>
+      </div>
+      <iframe id="preview" class="hidden" sandbox="allow-scripts" title="Live preview"></iframe>
     </div>
   </main>
 </div>
 
 <script>
-const KEY = 'notebook.v2';
-const BRANCH = 'notes';   // notes live on their own branch so saves don't redeploy the site
+const KEY = 'notebook.v3';
+const BRANCH = 'notes';                 // notes live on their own branch so saves don't redeploy the site
+const META = 'notes/_vault.json';       // shared salt and check value, so the same PIN works in every browser
+const ITER = 310000;
+const IDLE_MS = 10 * 60 * 1000;
+
+const LANGS = {
+  text: 'Plain text', markdown: 'Markdown', javascript: 'JavaScript', typescript: 'TypeScript',
+  python: 'Python', xml: 'HTML', css: 'CSS', json: 'JSON', bash: 'Shell', sql: 'SQL',
+  java: 'Java', c: 'C', cpp: 'C++', go: 'Go', rust: 'Rust'
+};
+const EXT = {
+  md: 'markdown', js: 'javascript', mjs: 'javascript', ts: 'typescript', py: 'python',
+  html: 'xml', htm: 'xml', css: 'css', json: 'json', sh: 'bash', sql: 'sql',
+  java: 'java', c: 'c', h: 'c', cpp: 'cpp', go: 'go', rs: 'rust'
+};
+
+const $ = id => document.getElementById(id);
+const enc = new TextEncoder();
+const dec = new TextDecoder();
+
+let cfg = load();          // { salt, vault } stored in this browser, token encrypted with the PIN
+let session = null;        // { repo, token, salt } held in memory only
+let noteKey = null;        // key for the note that is open, cleared when you switch notes or lock
+let folders = [];
+let notes = [];
+let current = null;        // { folder, name, sha, lang }
+let dirty = false, saving = false;
+let saveTimer = null, previewTimer = null, idleTimer = null;
+let previewOn = false;
+let pinResolve = null;
+
 const SITE = (() => {
   const owner = location.hostname.split('.')[0];
   const first = location.pathname.split('/').filter(Boolean)[0];
   return { repo: `${owner}/${first || owner + '.github.io'}` };
 })();
-const $ = id => document.getElementById(id);
-const enc = new TextEncoder();
-const dec = new TextDecoder();
-
-let cfg = load();          // { repo, salt, vault: { iv, data } }
-let session = null;        // { repo, token, key } kept in memory only
-let folders = [];
-let notes = [];            // notes in the selected folder
-let current = null;        // { folder, name, sha }
-let dirty = false;
-let saving = false;
-let saveTimer = null;
 
 /* ---------- Utilities ---------- */
 
@@ -206,14 +281,25 @@ function unb64(str) {
 function b64Text(text) { return b64(enc.encode(text)); }
 function randomBytes(n) { return crypto.getRandomValues(new Uint8Array(n)); }
 function encodePath(p) { return p.split('/').map(encodeURIComponent).join('/'); }
-function slug(s) {
-  return s.trim().toLowerCase().replace(/[^a-z0-9 _-]/g, '').trim().replace(/\s+/g, '-').slice(0, 60);
+function escapeHtml(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+function folderSlug(s) {
+  return s.trim().toLowerCase().replace(/[^a-z0-9_ -]/g, '').trim().replace(/\s+/g, '-').slice(0, 60);
+}
+function fileSlug(s) {
+  return s.trim().toLowerCase().replace(/[^a-z0-9._ -]/g, '').replace(/\s+/g, '-').replace(/^\.+/, '').slice(0, 80);
+}
+function displayName(file) { return file.replace(/\.json$/, ''); }
+function langFor(name) {
+  const dot = name.lastIndexOf('.');
+  const ext = dot >= 0 ? name.slice(dot + 1) : '';
+  return EXT[ext] || 'text';
 }
 function setStatus(text, kind = '') {
   const s = $('status');
   s.textContent = text;
   s.className = 'status' + (kind ? ' ' + kind : '');
 }
+
 function showGate(which) {
   $('landing').classList.add('hidden');
   $('gate').classList.remove('hidden');
@@ -232,7 +318,7 @@ function showLanding() {
 async function deriveKey(pin, salt) {
   const base = await crypto.subtle.importKey('raw', enc.encode(pin), 'PBKDF2', false, ['deriveKey']);
   return crypto.subtle.deriveKey(
-    { name: 'PBKDF2', salt, iterations: 310000, hash: 'SHA-256' },
+    { name: 'PBKDF2', salt, iterations: ITER, hash: 'SHA-256' },
     base,
     { name: 'AES-GCM', length: 256 },
     false,
@@ -271,6 +357,7 @@ function api(path, opts = {}, s = session) {
     }
   });
 }
+
 async function ensureBranch(c) {
   const h = {
     'Accept': 'application/vnd.github+json',
@@ -301,7 +388,7 @@ async function explain(r) {
   const messages = {
     401: 'GitHub rejected the token. Choose "Forget this browser" and set it up again.',
     403: 'The token cannot access this repository, or GitHub rate limits were reached.',
-    404: 'Repository or folder not found. Check the repository name and token access.',
+    404: 'Not found. Check the token access and that the notes branch exists.',
     409: 'The note changed elsewhere. Try again.',
     422: 'GitHub refused that change. Try again in a moment.'
   };
@@ -311,12 +398,16 @@ async function explain(r) {
 /* ---------- Landing, setup, unlock ---------- */
 
 $('openBtn').addEventListener('click', () => {
+  if (!location.hostname.endsWith('github.io')) {
+    alert('Open this page from your GitHub Pages address, not from a file on your computer.');
+    return;
+  }
+  $('setupErr').textContent = '';
+  $('unlockErr').textContent = '';
   if (cfg) {
-    $('unlockErr').textContent = '';
     showGate('unlock');
     $('unlockPin').focus();
   } else {
-    $('setupErr').textContent = '';
     showGate('setup');
     $('token').focus();
   }
@@ -330,13 +421,15 @@ $('setupForm').addEventListener('submit', async e => {
   const token = $('token').value.trim();
   const pin = $('pin').value;
   const repo = SITE.repo;
+
   if (pin !== $('pin2').value) {
     $('setupErr').textContent = 'The two PINs do not match.';
     return;
   }
 
   $('setupErr').textContent = 'Connecting...';
-  const check = await ensureBranch({ repo, token });
+  const c = { repo, token };
+  const check = await ensureBranch(c);
   if (!check.ok) {
     $('setupErr').textContent = check.empty
       ? 'This repository has no files yet. Upload index.html first.'
@@ -346,12 +439,41 @@ $('setupForm').addEventListener('submit', async e => {
     return;
   }
 
-  const salt = randomBytes(16);
-  const key = await deriveKey(pin, salt);
-  cfg = { repo, salt: b64(salt), vault: await seal(key, token) };
-  localStorage.setItem(KEY, JSON.stringify(cfg));
+  let salt, key;
+  const metaRes = await api(META, {}, c);
 
-  session = { repo, token, key };
+  if (metaRes.ok) {
+    // Notebook already exists: the PIN must match the stored check value.
+    const meta = JSON.parse(dec.decode(unb64((await metaRes.json()).content)));
+    salt = unb64(meta.salt);
+    key = await deriveKey(pin, salt);
+    try {
+      if (await open(key, meta.check) !== 'notebook-ok') throw new Error('mismatch');
+    } catch {
+      $('setupErr').textContent = 'That PIN does not match the one used for this notebook.';
+      return;
+    }
+  } else if (metaRes.status === 404) {
+    // First ever setup: create the salt and check value in the repo.
+    salt = randomBytes(16);
+    key = await deriveKey(pin, salt);
+    const meta = { salt: b64(salt), check: await seal(key, 'notebook-ok') };
+    const put = await api(META, {
+      method: 'PUT',
+      body: JSON.stringify({ message: 'Create notebook', content: b64Text(JSON.stringify(meta)) })
+    }, c);
+    if (!put.ok) {
+      $('setupErr').textContent = await explain(put);
+      return;
+    }
+  } else {
+    $('setupErr').textContent = await explain(metaRes);
+    return;
+  }
+
+  cfg = { salt: b64(salt), vault: await seal(key, token) };
+  localStorage.setItem(KEY, JSON.stringify(cfg));
+  session = { repo, token, salt };
   $('token').value = '';
   $('pin').value = '';
   $('pin2').value = '';
@@ -362,9 +484,10 @@ $('unlockForm').addEventListener('submit', async e => {
   e.preventDefault();
   $('unlockErr').textContent = 'Unlocking...';
   try {
-    const key = await deriveKey($('unlockPin').value, unb64(cfg.salt));
+    const salt = unb64(cfg.salt);
+    const key = await deriveKey($('unlockPin').value, salt);
     const token = await open(key, cfg.vault);
-    session = { repo: SITE.repo, token, key };
+    session = { repo: SITE.repo, token, salt };
     $('unlockPin').value = '';
     $('unlockErr').textContent = '';
     await startApp();
@@ -379,27 +502,73 @@ $('forget').addEventListener('click', () => {
   location.reload();
 });
 
-$('lock').addEventListener('click', async () => {
+/* ---------- PIN prompt for each note ---------- */
+
+function askPin(message) {
+  return new Promise(resolve => {
+    pinResolve = resolve;
+    $('dlgMsg').textContent = message;
+    $('dlgPin').value = '';
+    $('dlgErr').textContent = '';
+    $('pinDialog').showModal();
+    setTimeout(() => $('dlgPin').focus(), 0);
+  });
+}
+$('pinDialog').addEventListener('close', () => {
+  if (pinResolve) { const r = pinResolve; pinResolve = null; r(null); }
+});
+$('dlgCancel').addEventListener('click', () => $('pinDialog').close());
+$('pinForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const value = $('dlgPin').value;
+  if (!value) return;
+  const r = pinResolve;
+  pinResolve = null;
+  $('pinDialog').close();
+  if (r) r(value);
+});
+
+/* ---------- Auto-lock ---------- */
+
+function resetIdle() {
+  clearTimeout(idleTimer);
+  if (session) idleTimer = setTimeout(() => lockNow('Locked after 10 minutes of inactivity.'), IDLE_MS);
+}
+['pointerdown', 'keydown', 'input'].forEach(ev => document.addEventListener(ev, resetIdle, { passive: true }));
+
+async function lockNow(message = '') {
   if (dirty) await save();
   session = null;
+  noteKey = null;
   current = null;
   folders = [];
   notes = [];
+  clearTimeout(idleTimer);
   $('editor').value = '';
-  $('editor').classList.add('hidden');
-  $('empty').classList.remove('hidden');
-  $('del').classList.add('hidden');
+  showEditor(false);
   $('title').textContent = 'Notebook';
   $('app').classList.add('hidden');
   showGate('unlock');
-});
+  $('unlockErr').textContent = message;
+}
+$('lock').addEventListener('click', () => lockNow());
 
 /* ---------- App ---------- */
 
 async function startApp() {
   $('gate').classList.add('hidden');
   $('app').classList.remove('hidden');
+  const sel = $('langSelect');
+  if (!sel.options.length) {
+    for (const [val, label] of Object.entries(LANGS)) {
+      const o = document.createElement('option');
+      o.value = val;
+      o.textContent = label;
+      sel.appendChild(o);
+    }
+  }
   setStatus('');
+  resetIdle();
   await refreshFolders();
   if (folders.length) await loadNotes($('folderSelect').value || folders[0]);
   else renderNotes();
@@ -462,9 +631,9 @@ function renderNotes() {
   for (const n of notes) {
     const b = document.createElement('button');
     b.type = 'button';
-    const isCurrent = current && current.name === n.name && current.folder === $('folderSelect').value;
-    b.className = 'file' + (isCurrent ? ' active' : '');
-    b.textContent = n.name.replace(/\.json$/, '');
+    const active = current && current.name === n.name && current.folder === $('folderSelect').value;
+    b.className = 'file' + (active ? ' active' : '');
+    b.textContent = displayName(n.name);
     b.title = n.name;
     b.addEventListener('click', () => openNote(n.name));
     box.appendChild(b);
@@ -477,40 +646,78 @@ $('folderSelect').addEventListener('change', async () => {
   await loadNotes($('folderSelect').value);
 });
 
+function notePath(folder, name) {
+  return 'notes/' + encodePath(folder) + '/' + encodeURIComponent(name);
+}
+
 function showEditor(on) {
-  $('editor').classList.toggle('hidden', !on);
+  $('wrap').classList.toggle('hidden', !on);
   $('empty').classList.toggle('hidden', on);
   $('del').classList.toggle('hidden', !on);
+  $('langSelect').classList.toggle('hidden', !on);
+  $('previewBtn').classList.toggle('hidden', !(on && current && current.lang === 'xml'));
+  if (!on || !current || current.lang !== 'xml') setPreview(false);
+}
+
+function setPreview(on) {
+  previewOn = on;
+  $('preview').classList.toggle('hidden', !on);
+  $('wrap').classList.toggle('split', on);
+  $('previewBtn').textContent = on ? 'Hide preview' : 'Live preview';
+  if (on) updatePreview();
+}
+
+function updatePreview() {
+  $('preview').srcdoc = $('editor').value;
+}
+
+function renderHighlight() {
+  const lang = current ? current.lang : 'text';
+  const text = $('editor').value;
+  let html;
+  if (lang === 'text' || !window.hljs || !hljs.getLanguage(lang)) {
+    html = escapeHtml(text);
+  } else {
+    html = hljs.highlight(text, { language: lang, ignoreIllegals: true }).value;
+  }
+  $('hlCode').innerHTML = html + '\n';
+  $('wrap').classList.toggle('code', !!current && lang !== 'text' && lang !== 'markdown');
+}
+
+function showNote(folder, name, sha, payload) {
+  current = { folder, name, sha, lang: payload.lang || 'text' };
+  $('editor').value = payload.text || '';
+  dirty = false;
+  $('title').textContent = `${folder} / ${displayName(name)}`;
+  $('langSelect').value = current.lang;
+  showEditor(true);
+  renderNotes();
+  renderHighlight();
+  setStatus('All changes saved', 'ok');
+  $('editor').focus();
 }
 
 async function openNote(name) {
   const folder = $('folderSelect').value;
   if (dirty) await save();
-  setStatus('Loading');
+  const pin = await askPin(`Enter your PIN to open "${displayName(name)}".`);
+  if (!pin) return;
+
+  setStatus('Opening');
   try {
-    const r = await api('notes/' + encodePath(folder) + '/' + encodeURIComponent(name));
+    const key = await deriveKey(pin, session.salt);
+    const r = await api(notePath(folder, name));
     if (!r.ok) {
       setStatus(await explain(r), 'err');
       return;
     }
     const j = await r.json();
-    const box = JSON.parse(dec.decode(unb64(j.content)));
-    const text = await open(session.key, box);
-    current = { folder, name, sha: j.sha };
-    $('editor').value = text;
-    dirty = false;
-    $('title').textContent = `${folder} / ${name.replace(/\.json$/, '')}`;
-    showEditor(true);
-    renderNotes();
-    setStatus('All changes saved', 'ok');
-    $('editor').focus();
+    const payload = JSON.parse(await open(key, JSON.parse(dec.decode(unb64(j.content)))));
+    noteKey = key;
+    showNote(folder, name, j.sha, payload);
   } catch {
-    setStatus('Could not decrypt this note. The PIN may have changed.', 'err');
+    setStatus('That PIN does not open this note.', 'err');
   }
-}
-
-function notePath() {
-  return 'notes/' + encodePath(current.folder) + '/' + encodeURIComponent(current.name);
 }
 
 function scheduleSave(ms = 1500) {
@@ -520,31 +727,29 @@ function scheduleSave(ms = 1500) {
 
 async function save() {
   clearTimeout(saveTimer);
-  if (!current || !dirty || saving) return;
+  if (!current || !dirty || saving || !noteKey) return;
   saving = true;
 
   const target = { ...current };
   const text = $('editor').value;
-  const body = JSON.stringify(await seal(session.key, text));
-  const put = sha => api(notePath(), {
+  const box = await seal(noteKey, JSON.stringify({ lang: target.lang, text }));
+  const put = sha => api(notePath(target.folder, target.name), {
     method: 'PUT',
     body: JSON.stringify({
       message: `Update ${target.folder}/${target.name}`,
-      content: b64Text(body),
+      content: b64Text(JSON.stringify(box)),
       ...(sha ? { sha } : {})
     })
   });
 
   setStatus('Saving');
   let r = await put(target.sha);
-
   if (!r.ok && (r.status === 409 || r.status === 422)) {
-    const latest = await api(notePath());
+    const latest = await api(notePath(target.folder, target.name));
     if (latest.ok) r = await put((await latest.json()).sha);
   }
 
   saving = false;
-
   if (!r.ok) {
     setStatus(await explain(r), 'err');
     return;
@@ -555,7 +760,7 @@ async function save() {
     current.sha = j.content.sha;
   }
 
-  if ($('editor').value === text) {
+  if ($('editor').value === text && current && current.name === target.name) {
     dirty = false;
     setStatus('All changes saved', 'ok');
   } else {
@@ -568,54 +773,84 @@ $('editor').addEventListener('input', () => {
   if (!current) return;
   dirty = true;
   setStatus('Editing');
+  renderHighlight();
+  if (previewOn) {
+    clearTimeout(previewTimer);
+    previewTimer = setTimeout(updatePreview, 250);
+  }
   scheduleSave();
 });
+
+$('editor').addEventListener('scroll', () => {
+  $('hl').scrollTop = $('editor').scrollTop;
+  $('hl').scrollLeft = $('editor').scrollLeft;
+});
+
+$('langSelect').addEventListener('change', () => {
+  if (!current) return;
+  current.lang = $('langSelect').value;
+  dirty = true;
+  setStatus('Editing');
+  renderHighlight();
+  $('previewBtn').classList.toggle('hidden', current.lang !== 'xml');
+  if (current.lang !== 'xml') setPreview(false);
+  scheduleSave();
+});
+
+$('previewBtn').addEventListener('click', () => setPreview(!previewOn));
 
 $('newBtn').addEventListener('click', createNote);
 $('newName').addEventListener('keydown', e => { if (e.key === 'Enter') createNote(); });
 
 async function createNote() {
-  const folder = slug($('newFolder').value) || $('folderSelect').value;
-  const base = slug($('newName').value) || 'untitled';
+  const folder = folderSlug($('newFolder').value) || $('folderSelect').value;
+  const base = fileSlug($('newName').value) || 'untitled';
   if (!folder) {
     setStatus('Type a folder name to start', 'err');
     return;
   }
   const name = base + '.json';
-
   if (dirty) await save();
-
-  if (folders.includes(folder) && notes.some(n => n.name === name)) {
+  if (notes.some(n => n.name === name) && $('folderSelect').value === folder) {
     setStatus('A note with that name already exists in this folder', 'err');
     return;
   }
 
+  const pin = await askPin(`Enter your PIN to create "${base}".`);
+  if (!pin) return;
+
   setStatus('Creating');
-  const body = JSON.stringify(await seal(session.key, ''));
-  const path = 'notes/' + encodePath(folder) + '/' + encodeURIComponent(name);
-  const r = await api(path, {
-    method: 'PUT',
-    body: JSON.stringify({ message: `Create ${folder}/${name}`, content: b64Text(body) })
-  });
-
-  if (!r.ok) {
-    setStatus(await explain(r), 'err');
-    return;
+  try {
+    const salt = session.salt;
+    const key = await deriveKey(pin, salt);
+    const lang = langFor(base);
+    const box = await seal(key, JSON.stringify({ lang, text: '' }));
+    const r = await api(notePath(folder, name), {
+      method: 'PUT',
+      body: JSON.stringify({ message: `Create ${folder}/${name}`, content: b64Text(JSON.stringify(box)) })
+    });
+    if (!r.ok) {
+      setStatus(await explain(r), 'err');
+      return;
+    }
+    const j = await r.json();
+    $('newName').value = '';
+    $('newFolder').value = '';
+    await refreshFolders();
+    $('folderSelect').value = folder;
+    await loadNotes(folder);
+    noteKey = key;
+    showNote(folder, name, j.content.sha, { lang, text: '' });
+  } catch {
+    setStatus('Could not create the note. Check your PIN.', 'err');
   }
-
-  $('newName').value = '';
-  $('newFolder').value = '';
-  await refreshFolders();
-  $('folderSelect').value = folder;
-  await loadNotes(folder);
-  await openNote(name);
 }
 
 $('del').addEventListener('click', async () => {
-  if (!current || !confirm(`Delete "${current.name.replace(/\.json$/, '')}"? This removes it from GitHub.`)) return;
+  if (!current || !confirm(`Delete "${displayName(current.name)}"? This removes it from GitHub.`)) return;
   clearTimeout(saveTimer);
   dirty = false;
-  const r = await api(notePath(), {
+  const r = await api(notePath(current.folder, current.name), {
     method: 'DELETE',
     body: JSON.stringify({ message: `Delete ${current.folder}/${current.name}`, sha: current.sha })
   });
@@ -624,6 +859,7 @@ $('del').addEventListener('click', async () => {
     return;
   }
   current = null;
+  noteKey = null;
   $('editor').value = '';
   $('title').textContent = 'Notebook';
   showEditor(false);
