@@ -54,6 +54,29 @@ import * as Security from "./security.js";
       .contact-footer > *
     `);
 
+if ("IntersectionObserver" in window) {
+  const revealObserver = new IntersectionObserver((entries, observer) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("show");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, {
+    threshold: 0.08,
+    rootMargin: "0px 0px -20px 0px"
+  });
+
+  revealElements.forEach((el, index) => {
+    el.classList.add("reveal");
+    el.style.transitionDelay = `${(index % 3) * 35}ms`;
+    revealObserver.observe(el);
+  });
+} else {
+  revealElements.forEach(el => {
+    el.classList.add("show");
+  });
+}
     if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) {
       const revealObserver = new IntersectionObserver((entries, obs) => {
         entries.forEach(entry => {
