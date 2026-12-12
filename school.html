@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Find Everything</title>
+    <!-- Load Tailwind CSS for responsive layout and utility styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Inter font for clean, legible typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Custom theme configuration matching the requested color palette -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                    },
+                    colors: {
+                        cards: '#0B324A',
+                        soft: '#1B6474',
+                        accent: '#6AD3D3',
+                        borderMint: '#C8EEE6',
+                        offWhite: '#f5f4f4',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        ::-webkit-scrollbar {
+  display: none;
+}
+
+html {
+  scrollbar-width: none;
+}
+    </style>
+</head>
+<body class="bg-soft text-offWhite font-sans antialiased min-h-screen flex flex-col selection:bg-accent selection:text-cards">
+
+    <!-- Fixed Top Header Bar -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-cards/95 backdrop-blur-md border-b border-borderMint/20 shadow-lg">
+        <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+            <!-- Brand Title -->
+            <div class="flex items-center gap-3">
+                <span class="w-3 h-3 rounded-full bg-accent shadow-[0_0_10px_#6AD3D3]"></span>
+                <span class="text-lg sm:text-xl font-bold tracking-tight text-offWhite">
+                    Find Everything
+                </span>
+            </div>
+            <!-- Subtle Concept Tag -->
+            <span class="text-xs font-medium uppercase tracking-widest text-accent/90 bg-soft/40 px-3 py-1.5 rounded-full border border-borderMint/20">
+                Project Blueprint
+            </span>
+        </div>
+    </header>
+
+    <!-- Main Hero / Concept Pitch Section -->
+    <main class="flex-grow flex items-center justify-center pt-28 pb-16 px-4 sm:px-8">
+        <section class="w-full max-w-4xl">
+            
+            <!-- Primary Concept Card -->
+            <article class="bg-cards border border-borderMint/25 rounded-2xl p-7 sm:p-11 md:p-14 shadow-2xl relative overflow-hidden">
+                
+                <!-- Decorative subtle background glow -->
+                <div class="absolute -top-24 -right-24 w-64 h-64 bg-accent/10 rounded-full blur-3xl pointer-events-none"></div>
+
+                <!-- Top Eyebrow & Highlighted Badge -->
+                <div class="flex flex-wrap items-center gap-2.5 mb-6">
+                    <h1 class="text-2xl sm:text-4xl md:text-[2.6rem] font-extrabold tracking-tight text-offWhite leading-tight">
+                        What I’m Planning to 
+                        <span class="inline-block bg-rose-500 text-white text-xl sm:text-3xl md:text-4xl font-bold px-3.5 py-1 rounded-lg shadow-md transform -rotate-1">
+                            Build
+                        </span>
+                    </h1>
+                </div>
+
+                <!-- Core Pitch Paragraph (Rewritten for clarity, flow, and impact) -->
+                <p class="text-base sm:text-lg md:text-xl text-offWhite/90 leading-relaxed font-normal mb-8 max-w-3xl">
+                    An all-in-one digital campus hub engineered to unify school life in a single workspace. The platform will centralize essential <strong class="text-accent font-semibold">school information</strong>, real-time <strong class="text-accent font-semibold">announcements</strong>, and <strong class="text-accent font-semibold">student attendance</strong> tracking, alongside interactive <strong class="text-accent font-semibold">study groups</strong> and <strong class="text-accent font-semibold">student clubs</strong> complete with dedicated group chats.
+                </p>
+
+                <!-- Divider -->
+                <div class="h-px w-full bg-borderMint/15 my-8"></div>
+
+                <!-- Structured Breakdown of Key Pillars & Role Hierarchy -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    
+                    <!-- Pillar 1: Unified Campus Modules -->
+                    <div class="bg-soft/30 border border-borderMint/15 rounded-xl p-5">
+                        <h2 class="text-sm font-bold uppercase tracking-wider text-accent mb-2 flex items-center gap-2">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
+                            </svg>
+                            Connected Ecosystem
+                        </h2>
+                        <p class="text-sm sm:text-base text-offWhite/80 leading-relaxed">
+                            Replaces scattered tools by bringing daily schedules, official bulletins, attendance logs, and real-time club messaging under one roof.
+                        </p>
+                    </div>
+
+                    <!-- Pillar 2: Multi-Tier Role Architecture -->
+                    <div class="bg-soft/30 border border-borderMint/15 rounded-xl p-5">
+                        <h2 class="text-sm font-bold uppercase tracking-wider text-accent mb-2 flex items-center gap-2">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                            </svg>
+                            Tiered Access &amp; Roles
+                        </h2>
+                        <p class="text-sm sm:text-base text-offWhite/80 leading-relaxed">
+                            Governed by a clear permission hierarchy: a <span class="text-offWhite font-medium">Supreme Admin</span> overseeing the entire system, <span class="text-offWhite font-medium">Teachers</span> managing classes and attendance, and <span class="text-offWhite font-medium">Club Admins</span> moderating student communities.
+                        </p>
+                    </div>
+
+                </div>
+
+            </article>
+        </section>
+    </main>
+
+</body>
+</html>
