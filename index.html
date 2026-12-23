@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Edom — Portfolio</title>
+
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap');
 
@@ -59,7 +60,7 @@
 
     @keyframes breathe {
       0%, 100% { transform: scale(1); opacity: 0.6; }
-      50%      { transform: scale(1.08); opacity: 1; }
+      50% { transform: scale(1.08); opacity: 1; }
     }
 
     /* Navbar */
@@ -190,7 +191,7 @@
 
     @keyframes dotPulse {
       0%, 100% { transform: scale(1); opacity: 1; }
-      50%      { transform: scale(1.6); opacity: 0.4; }
+      50% { transform: scale(1.6); opacity: 0.4; }
     }
 
     .section1 h1 {
@@ -216,7 +217,7 @@
 
     @keyframes fadeSlideUp {
       from { opacity: 0; transform: translateY(18px); }
-      to   { opacity: 1; transform: translateY(0); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     .section1 p {
@@ -265,7 +266,7 @@
 
     @keyframes explore-pulse {
       from { box-shadow: 0 0 10px rgba(254, 228, 0, 0.3); }
-      to   { box-shadow: 0 0 22px rgba(254, 228, 0, 0.65); }
+      to { box-shadow: 0 0 22px rgba(254, 228, 0, 0.65); }
     }
 
     .btn-secondary {
@@ -333,7 +334,7 @@
       margin-bottom: 3rem;
     }
 
-    /* Balanced Single-Row Stats in Your Original Style */
+    /* Balanced Single-Row Stats */
     .stats-row {
       display: flex;
       flex-direction: row;
@@ -528,7 +529,7 @@
       border-top: var(--border);
     }
 
-    /* Hobbies & Scientific Concepts Section — Bigger & 2 Per Row */
+    /* Hobbies & Scientific Concepts */
     .hobbies-wrapper {
       background-color: #101010;
       border-top: var(--border);
@@ -741,6 +742,13 @@
       align-items: center;
     }
 
+    .footer-links > span {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
     .copy-trigger {
       background: rgba(13, 13, 13, 0.08);
       border: 1px solid rgba(13, 13, 13, 0.25);
@@ -762,6 +770,28 @@
       color: var(--charcoal);
       text-decoration: underline;
       font-weight: 700;
+    }
+
+    /* NEW: Lode-Code Footer Link */
+    .footer-project {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      color: var(--charcoal);
+      font-weight: 700;
+      text-decoration: none;
+      border-bottom: 2px solid var(--charcoal);
+      transition: opacity 0.2s ease;
+    }
+
+    .footer-project:hover {
+      opacity: 0.65;
+    }
+
+    .contact-footer a:focus-visible,
+    .contact-footer button:focus-visible {
+      outline: 2px solid var(--charcoal);
+      outline-offset: 4px;
     }
 
     /* Modals */
@@ -881,7 +911,7 @@
       background: #090909;
     }
 
-    /* Enlarged Card Breakdown — Clean Accent Heading (No Yellow Pill Box) */
+    /* Enlarged Card Breakdown */
     .enlarge-details {
       display: flex;
       flex-direction: column;
@@ -985,6 +1015,7 @@
       box-shadow: 0 0 20px rgba(254, 228, 0, 0.55);
     }
 
+    /* Responsive Layout */
     @media (max-width: 780px) {
       .science-grid {
         grid-template-columns: 1fr;
@@ -999,17 +1030,41 @@
       section { padding: 5rem 1.25rem; }
       .form-row { grid-template-columns: 1fr; }
       .concard { padding: 1.5rem; }
+
       .stats-row,
-      .modal-stats-row { flex-wrap: wrap; row-gap: 1rem; }
+      .modal-stats-row {
+        flex-wrap: wrap;
+        row-gap: 1rem;
+      }
+
       .stat-item { flex: 1 1 28%; }
       .stat-label { white-space: normal; }
       .modal-card.large { height: 92vh; padding: 1rem; }
       .enlarged-iframe { min-height: 260px; height: 42vh; }
+
+      .contact-footer {
+        padding: 1.5rem 1.25rem;
+      }
+
+      .footer-links {
+        gap: 1rem;
+      }
     }
 
     @media (max-width: 420px) {
-      header { height: auto; min-height: 68px; padding: 0.75rem 1rem; align-items: flex-start; }
-      nav { justify-content: flex-end; flex-wrap: wrap; row-gap: 0.25rem; }
+      header {
+        height: auto;
+        min-height: 68px;
+        padding: 0.75rem 1rem;
+        align-items: flex-start;
+      }
+
+      nav {
+        justify-content: flex-end;
+        flex-wrap: wrap;
+        row-gap: 0.25rem;
+      }
+
       .hero-actions { width: 100%; }
       .btn-primary, .btn-secondary { padding: 0.85rem 1.25rem; }
       .science-card { padding: 1.5rem; }
@@ -1019,7 +1074,6 @@
       outline: 2px solid var(--yellow);
       outline-offset: 4px;
     }
-
 
     /* Scroll Reveal Animation */
     .reveal {
@@ -1040,6 +1094,7 @@
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
       }
+
       .reveal,
       .reveal.show {
         opacity: 1;
@@ -1049,11 +1104,16 @@
     }
   </style>
 </head>
+
 <body>
   <div class="glow" aria-hidden="true"></div>
 
   <header>
-    <a href="#section1" class="logo" aria-label="Edom Lab home"><span class="logo-mark">E.</span><span class="logo-word">EDOM<span>/</span>LAB</span></a>
+    <a href="#section1" class="logo" aria-label="Edom Lab home">
+      <span class="logo-mark">E.</span>
+      <span class="logo-word">EDOM<span>/</span>LAB</span>
+    </a>
+
     <nav aria-label="Main navigation">
       <a href="#section2">About</a>
       <a href="#section3">Projects</a>
@@ -1068,8 +1128,17 @@
       <span class="pulse-dot"></span>
       <span>STUDENT DEVELOPER &bull; FRONT-END &bull; @EDOMLAB</span>
     </div>
-    <h1>Hi, I'm <span class="hero-name">Edom</span> — Building fast,<br>intuitive web experiences.</h1>
-    <p>I'm a software engineer and UI design learner crafting responsive web applications and creative interfaces. Always available for collaboration.</p>
+
+    <h1>
+      Hi, I'm <span class="hero-name">Edom</span> — Building fast,<br>
+      intuitive web experiences.
+    </h1>
+
+    <p>
+      I'm a software engineer and UI design learner crafting responsive
+      web applications and creative interfaces. Always available for collaboration.
+    </p>
+
     <div class="hero-actions">
       <a href="#section2" class="btn-primary">Explore &rarr;</a>
       <a href="#section4" class="btn-secondary">Get in touch</a>
@@ -1080,12 +1149,24 @@
   <div class="section2-wrapper">
     <section class="section2" id="section2">
       <span class="section-tag">01 // About me</span>
-      <h2>Engineering,<br>Bringing thoughts into <span class="highlight-box">reality</span>.</h2>
-      <p class="about-desc">I'm learning front-end development by building responsive websites, interactive interfaces, and small tools. I enjoy experimenting with code, solving practical problems, and exploring ideas from science and technology.</p>
+
+      <h2>
+        Engineering,<br>
+        Bringing thoughts into <span class="highlight-box">reality</span>.
+      </h2>
+
+      <p class="about-desc">
+        I'm learning front-end development by building responsive websites,
+        interactive interfaces, and small tools. I enjoy experimenting with code,
+        solving practical problems, and exploring ideas from science and technology.
+      </p>
 
       <div class="about-actions">
         <a href="#section3" class="btn-primary">Take a look</a>
-        <button type="button" class="btn-secondary" id="openProfileModal">Want to know more <span style="color: var(--yellow);">?</span></button>
+
+        <button type="button" class="btn-secondary" id="openProfileModal">
+          Want to know more <span style="color: var(--yellow);">?</span>
+        </button>
       </div>
 
       <div class="stats-row" id="aboutStats">
@@ -1093,10 +1174,12 @@
           <span class="stat-num counter" data-target="1" data-pad="true" data-suffix="+">01+</span>
           <span class="stat-label">Years of experience</span>
         </div>
+
         <div class="stat-item">
           <span class="stat-num counter" data-target="14" data-pad="false" data-suffix="+">14+</span>
           <span class="stat-label">Products launched</span>
         </div>
+
         <div class="stat-item">
           <span class="stat-num counter" data-target="50" data-pad="false" data-suffix="+">50+</span>
           <span class="stat-label">Problems solved</span>
@@ -1104,24 +1187,41 @@
       </div>
 
       <span class="section-tag">1.1 // What I do</span>
+
       <div class="wt">
         <div class="abs">
           <div>
             <h3>Full-Stack Web Development</h3>
-            <p>Learning to create responsive, accessible interfaces with clear layouts and useful interactions. I build with the fundamentals first, then improve each project as I learn.</p>
+            <p>
+              Learning to create responsive, accessible interfaces with clear
+              layouts and useful interactions. I build with the fundamentals
+              first, then improve each project as I learn.
+            </p>
           </div>
+
           <div class="sp1">
-            <span>HTML</span><span>CSS</span><span>JavaScript</span><span>Python (learning)</span>
+            <span>HTML</span>
+            <span>CSS</span>
+            <span>JavaScript</span>
+            <span>Python (learning)</span>
           </div>
         </div>
 
         <div class="abs">
           <div>
             <h3>Virtual Machine &amp; Cybersecurity</h3>
-            <p>Exploring how operating systems, virtual machines, and basic security concepts fit together. I use Linux environments to build a stronger foundation in computing and security.</p>
+            <p>
+              Exploring how operating systems, virtual machines, and basic
+              security concepts fit together. I use Linux environments to
+              build a stronger foundation in computing and security.
+            </p>
           </div>
+
           <div class="sp1">
-            <span>Ubuntu</span><span>Kali Linux</span><span>VirtualBox</span><span>Security basics</span>
+            <span>Ubuntu</span>
+            <span>Kali Linux</span>
+            <span>VirtualBox</span>
+            <span>Security basics</span>
           </div>
         </div>
       </div>
@@ -1131,12 +1231,24 @@
   <!-- Section 3: Projects -->
   <section class="section3" id="section3">
     <span class="section-tag">02 // Projects</span>
+
     <div class="pr">
       <div class="spanr">
-        <iframe src="s.html" class="if" title="Interactive Site Preview" loading="lazy"></iframe>
+        <iframe
+          src="s.html"
+          class="if"
+          title="Interactive Site Preview"
+          loading="lazy"
+        ></iframe>
+
         <div class="card-body">
           <h3>A website fetched inside another website</h3>
-          <p>Made possible using <span style="color: #ff5f56;">&lt;iframe&gt;</span>.</p>
+
+          <p>
+            Made possible using
+            <span style="color: #ff5f56;">&lt;iframe&gt;</span>.
+          </p>
+
           <div class="card-actions">
             <button
               class="btn1 enlarge-btn"
@@ -1153,16 +1265,29 @@
               data-purpose="Demonstrates embedding an interactive web document directly inside a host page using semantic iframe sandboxing without leaving the workspace."
               data-solution="Structured clean frame containers with instant full-tab fallback and responsive sizing."
             >Enlarge view</button>
-            <a href="s.html" target="_blank" rel="noopener" class="btn2">View site <span style="color: var(--yellow);">&#8599;</span></a>
+
+            <a href="s.html" target="_blank" rel="noopener" class="btn2">
+              View site <span style="color: var(--yellow);">&#8599;</span>
+            </a>
           </div>
         </div>
       </div>
 
       <div class="spanr">
-        <iframe src="school.html" class="if" title="School Portal Preview" loading="lazy"></iframe>
+        <iframe
+          src="school.html"
+          class="if"
+          title="School Portal Preview"
+          loading="lazy"
+        ></iframe>
+
         <div class="card-body">
           <h3>School Portal</h3>
-          <p>Interactive web portal layout and student workspace interface.</p>
+
+          <p>
+            Interactive web portal layout and student workspace interface.
+          </p>
+
           <div class="card-actions">
             <button
               class="btn1 enlarge-btn"
@@ -1179,22 +1304,30 @@
               data-purpose="Created to centralize student schedules, academic records, and portal navigation into a clear, distraction-free web interface."
               data-solution="Designed modular sections and high-contrast readability tailored for everyday student use."
             >Enlarge view</button>
-            <a href="school.html" target="_blank" rel="noopener" class="btn2">View site <span style="color: var(--yellow);">&#8599;</span></a>
+
+            <a href="school.html" target="_blank" rel="noopener" class="btn2">
+              View site <span style="color: var(--yellow);">&#8599;</span>
+            </a>
           </div>
         </div>
       </div>
     </div>
 
     <div class="project-stats-bar">
-      <div class="stats-row" style="border-bottom: none; margin-bottom: 0; padding-bottom: 0;">
+      <div
+        class="stats-row"
+        style="border-bottom: none; margin-bottom: 0; padding-bottom: 0;"
+      >
         <div class="stat-item">
           <span class="stat-num counter" data-target="2" data-pad="true" data-suffix="+">02+</span>
           <span class="stat-label">Featured builds</span>
         </div>
+
         <div class="stat-item">
           <span class="stat-num counter" data-target="100" data-pad="false" data-suffix="%">100%</span>
           <span class="stat-label">Custom crafted</span>
         </div>
+
         <div class="stat-item">
           <span class="stat-num counter" data-target="60" data-pad="false" data-suffix="fps">60fps</span>
           <span class="stat-label">UI responsiveness</span>
@@ -1203,12 +1336,19 @@
     </div>
   </section>
 
-  <!-- Section: Scientific Hobbies & Concepts (Bigger, 2 Per Row, Click to Enlarge) -->
+  <!-- Section: Scientific Hobbies & Concepts -->
   <div class="hobbies-wrapper">
     <section id="section-hobbies">
       <span class="section-tag">03 // Hobbies &amp; Scientific Curiosities</span>
-      <h2 style="font-size: clamp(1.9rem, 4vw, 3rem); margin-bottom: 1rem;">Concepts That Spark My Curiosity</h2>
-      <p class="hobbies-intro">Click any card to enlarge and read deeper into counterintuitive phenomena across physics, chemistry, and quantum mechanics.</p>
+
+      <h2 style="font-size: clamp(1.9rem, 4vw, 3rem); margin-bottom: 1rem;">
+        Concepts That Spark My Curiosity
+      </h2>
+
+      <p class="hobbies-intro">
+        Click any card to enlarge and read deeper into counterintuitive
+        phenomena across physics, chemistry, and quantum mechanics.
+      </p>
 
       <div class="science-grid">
         <article
@@ -1224,7 +1364,12 @@
             <span class="science-field">01 // Acoustic Physics</span>
             <h3>Sonoluminescence</h3>
           </div>
-          <p>Sound waves creating microscopic collapsing bubbles in liquid that emit brief flashes of light.</p>
+
+          <p>
+            Sound waves creating microscopic collapsing bubbles in liquid
+            that emit brief flashes of light.
+          </p>
+
           <span class="science-hint">Click to enlarge &rarr;</span>
         </article>
 
@@ -1241,7 +1386,12 @@
             <span class="science-field">02 // Non-Equilibrium Matter</span>
             <h3>Time Crystals</h3>
           </div>
-          <p>Quantum systems whose state repeats rhythmically over time rather than only across spatial lattices.</p>
+
+          <p>
+            Quantum systems whose state repeats rhythmically over time rather
+            than only across spatial lattices.
+          </p>
+
           <span class="science-hint">Click to enlarge &rarr;</span>
         </article>
 
@@ -1258,7 +1408,12 @@
             <span class="science-field">03 // Quantum Mechanics</span>
             <h3>Quantum Zeno Effect</h3>
           </div>
-          <p>Repeatedly observing an unstable quantum system can slow or prevent its state transition.</p>
+
+          <p>
+            Repeatedly observing an unstable quantum system can slow or
+            prevent its state transition.
+          </p>
+
           <span class="science-hint">Click to enlarge &rarr;</span>
         </article>
 
@@ -1275,7 +1430,12 @@
             <span class="science-field">04 // Condensed Matter</span>
             <h3>Topological Insulators</h3>
           </div>
-          <p>Materials that insulate in their interior while supporting protected conductive states along their edges.</p>
+
+          <p>
+            Materials that insulate in their interior while supporting
+            protected conductive states along their edges.
+          </p>
+
           <span class="science-hint">Click to enlarge &rarr;</span>
         </article>
 
@@ -1292,7 +1452,12 @@
             <span class="science-field">05 // Chemical Oscillators</span>
             <h3>Belousov–Zhabotinsky Reaction</h3>
           </div>
-          <p>An oscillating chemical system that cycles periodically and forms self-organizing spiral waves.</p>
+
+          <p>
+            An oscillating chemical system that cycles periodically and
+            forms self-organizing spiral waves.
+          </p>
+
           <span class="science-hint">Click to enlarge &rarr;</span>
         </article>
       </div>
@@ -1303,14 +1468,20 @@
   <section class="section4" id="section4">
     <div class="contact-header">
       <span class="section-tag">04 // Contact</span>
+
       <div class="ambition">
-        <h2>HAVE AN AMBITIOUS<br>IDEA<span class="accent">?</span> LET<span class="accent">'</span>S BUILD IT.</h2>
+        <h2>
+          HAVE AN AMBITIOUS<br>
+          IDEA<span class="accent">?</span>
+          LET<span class="accent">'</span>S BUILD IT.
+        </h2>
       </div>
     </div>
 
     <form class="concard" id="contactForm">
       <div class="form-group option-group" data-group="projectType">
         <p class="group-label">1. What would you like to discuss?</p>
+
         <div class="button-row">
           <button type="button" class="pill-btn active" data-value="Website">Website</button>
           <button type="button" class="pill-btn" data-value="Web Application">Web Application</button>
@@ -1323,61 +1494,146 @@
       <div class="form-row">
         <label class="input-label">
           Your name
-          <input type="text" name="name" id="senderName" placeholder="John Doe" required />
+          <input
+            type="text"
+            name="name"
+            id="senderName"
+            placeholder="John Doe"
+            required
+          />
         </label>
+
         <label class="input-label">
           Your email
-          <input type="email" name="email" id="senderEmail" placeholder="example@gmail.com" required />
+          <input
+            type="email"
+            name="email"
+            id="senderEmail"
+            placeholder="example@gmail.com"
+            required
+          />
         </label>
       </div>
 
       <div class="form-group">
         <label class="input-label">
           Project brief explanation
-          <textarea name="brief" id="projectBrief" rows="4" placeholder="Tell me about the project goals, target audience, launch date, and what success looks like..." required></textarea>
+          <textarea
+            name="brief"
+            id="projectBrief"
+            rows="4"
+            placeholder="Tell me about the project goals, target audience, launch date, and what success looks like..."
+            required
+          ></textarea>
         </label>
       </div>
 
-      <p class="form-note">This opens Telegram with your message filled in. You can review it and press Send there.</p>
-      <button type="submit" class="submit-btn">Continue to Telegram &rarr;</button>
+      <p class="form-note">
+        This opens Telegram with your message filled in. You can review
+        it and press Send there.
+      </p>
+
+      <button type="submit" class="submit-btn">
+        Continue to Telegram &rarr;
+      </button>
     </form>
   </section>
 
+  <!-- Footer: Email, Telegram and Lode-Code -->
   <footer class="contact-footer">
     <div class="footer-links">
       <span>
         <strong>Email:</strong>
-        <button type="button" class="copy-trigger" data-copy="Chapternew980@gmail.com" title="Click to copy email">
+
+        <button
+          type="button"
+          class="copy-trigger"
+          data-copy="Chapternew980@gmail.com"
+          title="Click to copy email"
+        >
           Chapternew980@gmail.com (Copy)
         </button>
       </span>
-      <span><strong>Telegram:</strong> <a href="https://t.me/edomlab" target="_blank" rel="noopener" class="footer-tg">@edomlab</a></span>
+
+      <span>
+        <strong>Telegram:</strong>
+
+        <a
+          href="https://t.me/edomlab"
+          target="_blank"
+          rel="noopener"
+          class="footer-tg"
+        >
+          @edomlab
+        </a>
+      </span>
+
+      <!-- NEW LODE-CODE LINK -->
+      <span>
+        <strong>Project:</strong>
+
+        <a
+          href="Lode-Code.html"
+          target="_blank"
+          rel="noopener"
+          class="footer-project"
+        >
+          Lode-Code &#8599;
+        </a>
+      </span>
     </div>
-     <a href="Lode-Code.html"</a>
-    <span>&copy;0939041044 2026 Edom</span>
+
+    <span>&copy; 2026 Edom</span>
   </footer>
 
-  <!-- Modal 1: "Want to know more?" Profile Card -->
+  <!-- Modal 1: Profile Card -->
   <div class="modal-backdrop" id="profileModal" aria-hidden="true">
     <div class="modal-card" tabindex="-1" aria-labelledby="profileModalTitle">
       <div class="modal-top">
-        <span class="section-tag" style="margin: 0;">// EDOM — DEVELOPER PROFILE</span>
-        <button type="button" class="modal-close" data-close="profileModal">Close &times;</button>
+        <span class="section-tag" style="margin: 0;">
+          // EDOM — DEVELOPER PROFILE
+        </span>
+
+        <button type="button" class="modal-close" data-close="profileModal">
+          Close &times;
+        </button>
       </div>
-      <h3 id="profileModalTitle" style="font-size: 1.6rem;">Who I Am</h3>
+
+      <h3 id="profileModalTitle" style="font-size: 1.6rem;">
+        Who I Am
+      </h3>
+
       <p style="color: var(--muted); font-size: 0.95rem;">
-        I'm Edom—a full-stack web developer, UI design enthusiast, and cybersecurity lab practitioner based. I enjoy building fast interactive web apps, experimenting with virtualized Linux security environments, and exploring deep scientific ideas.
+        I'm Edom, a full-stack web developer, UI design enthusiast, and
+        cybersecurity lab practitioner. I enjoy building fast interactive
+        web apps, experimenting with virtualized Linux security environments,
+        and exploring deep scientific ideas.
       </p>
+
       <div class="contact-pill-row">
         <div class="contact-item-box">
           <span>Email: Chapternew980@gmail.com</span>
-          <button type="button" class="mini-btn copy-trigger" data-copy="Chapternew980@gmail.com">Copy</button>
+
+          <button
+            type="button"
+            class="mini-btn copy-trigger"
+            data-copy="Chapternew980@gmail.com"
+          >
+            Copy
+          </button>
         </div>
+
         <div class="contact-item-box">
           <span>Telegram: @edomlab</span>
-          <a href="https://t.me/edomlab" target="_blank" rel="noopener" class="mini-btn">Open Chat &nearr;</a>
-         
-            
+
+          <a
+            href="https://t.me/edomlab"
+            target="_blank"
+            rel="noopener"
+            class="mini-btn"
+          >
+            Open Chat &nearr;
+          </a>
         </div>
       </div>
     </div>
@@ -1387,20 +1643,40 @@
   <div class="modal-backdrop" id="enlargeModal" aria-hidden="true">
     <div class="modal-card large" tabindex="-1" aria-labelledby="enlargeTitle">
       <div class="modal-top">
-        <span class="section-tag" style="margin: 0;">// LIVE PROJECT INSPECTOR</span>
+        <span class="section-tag" style="margin: 0;">
+          // LIVE PROJECT INSPECTOR
+        </span>
+
         <div style="display: flex; gap: 0.75rem; align-items: center;">
-          <a id="enlargeExternal" href="#" target="_blank" rel="noopener" class="btn2">Open Full Tab &#8599;</a>
-          <button type="button" class="modal-close" data-close="enlargeModal">Close &times;</button>
+          <a
+            id="enlargeExternal"
+            href="#"
+            target="_blank"
+            rel="noopener"
+            class="btn2"
+          >
+            Open Full Tab &#8599;
+          </a>
+
+          <button type="button" class="modal-close" data-close="enlargeModal">
+            Close &times;
+          </button>
         </div>
       </div>
 
-      <iframe id="enlargeFrame" class="enlarged-iframe" src="" title="Enlarged Live Project"></iframe>
+      <iframe
+        id="enlargeFrame"
+        class="enlarged-iframe"
+        src=""
+        title="Enlarged Live Project"
+      ></iframe>
 
       <div class="enlarge-details">
         <div class="enlarge-heading-row">
           <span class="yellow-dot"></span>
           <h3 id="enlargeTitle" class="enlarge-title-big">Project Preview</h3>
         </div>
+
         <p id="enlargeSubtitle" class="enlarge-subtitle"></p>
 
         <div class="modal-stats-row">
@@ -1408,10 +1684,12 @@
             <span id="mStat1" class="stat-num">01+</span>
             <span id="mLabel1" class="stat-label">Metric</span>
           </div>
+
           <div class="stat-item">
             <span id="mStat2" class="stat-num">100%</span>
             <span id="mLabel2" class="stat-label">Metric</span>
           </div>
+
           <div class="stat-item">
             <span id="mStat3" class="stat-num">60fps</span>
             <span id="mLabel3" class="stat-label">Metric</span>
@@ -1429,7 +1707,11 @@
         </div>
 
         <div class="enlarge-footer-bar">
-          <button type="button" class="request-similar-btn" id="modalRequestSimilar">
+          <button
+            type="button"
+            class="request-similar-btn"
+            id="modalRequestSimilar"
+          >
             Request Similar Build &#8599;
           </button>
         </div>
@@ -1441,20 +1723,36 @@
   <div class="modal-backdrop" id="hobbyModal" aria-hidden="true">
     <div class="modal-card" tabindex="-1" aria-labelledby="hobbyModalTitle">
       <div class="modal-top">
-        <span id="hobbyModalField" class="section-tag" style="margin: 0;">// SCIENCE</span>
-        <button type="button" class="modal-close" data-close="hobbyModal">Close &times;</button>
+        <span
+          id="hobbyModalField"
+          class="section-tag"
+          style="margin: 0;"
+        >
+          // SCIENCE
+        </span>
+
+        <button type="button" class="modal-close" data-close="hobbyModal">
+          Close &times;
+        </button>
       </div>
+
       <div class="enlarge-heading-row">
         <span class="yellow-dot"></span>
         <h3 id="hobbyModalTitle" style="font-size: 1.65rem;"></h3>
       </div>
-      <p id="hobbyModalSummary" style="color: var(--white); font-size: 1rem;"></p>
+
+      <p
+        id="hobbyModalSummary"
+        style="color: var(--white); font-size: 1rem;"
+      ></p>
+
       <div class="detail-box">
         <h4 class="detail-heading">Why It Stands Out</h4>
         <p id="hobbyModalExtra"></p>
       </div>
     </div>
   </div>
+
   <script src="prtfolio.js"></script>
 </body>
 </html>
