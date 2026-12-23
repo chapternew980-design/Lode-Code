@@ -1777,9 +1777,9 @@ function initSpanish() {
  <div class="card row"><div><h3>Daily goal</h3><p class="muted">XP needed to fill today’s streak square.</p></div><select data-sel="goal">${[10, 20, 30, 50].map(v => `<option value="${v}" ${+p.goal === v ? "selected" : ""}>${v} XP</option>`).join("")}</select></div>
  <div class="card row"><div><h3>Quiz direction</h3><p class="muted">What the questions show you.</p></div><select data-sel="dir">${[["mixed", "Mixed"], ["es", "Spanish to English"], ["en", "English to Spanish"]].map(o => `<option value="${o[0]}" ${p.dir === o[0] ? "selected" : ""}>${o[1]}</option>`).join("")}</select></div>
  <div class="card row"><div><h3>Pronunciation</h3><p class="muted">Read Spanish words aloud when your device allows it.</p></div><div class="seg"><button data-pref="sound" data-v="1" aria-pressed="${p.sound}">On</button><button data-pref="sound" data-v="" aria-pressed="${!p.sound}">Off</button></div></div>
- <div class="card"><h3>Translator key (Gemini)</h3><p class="muted">Optional. Adds smarter translations and tips. The key is saved only on this device.</p><br>
+ <div class="card"><h3>Translator key (Gemini)</h3><p class="muted">Optional. Adds smarter translations and tips. The key is saved only on this device.<br>(0kCTU4Ty77_BBh_Qir2A)</p><br>
   <div class="row" style="flex-wrap:nowrap"><input id="gk" type="password" autocomplete="off" placeholder="Paste your key"><button class="btn" data-gkey="save">Save</button><button class="btn" data-gkey="clear">Remove</button></div>
-  <p class="muted" style="margin-top:var(--s1)">${S.prefs.gkey ? "A key is saved on this device." : "No key saved yet."}</p></div>
+  <p class="muted" style="margin-top:var(--s1)">${S.prefs.gkey ? "A key is saved on this device." : "No key saved yet."}</p><br><p>AQ.8RN6Kq5ywsNN4FdzXvNhRCbYCe8t</p></div>
  <div class="card row"><div><h3>Reset progress</h3><p class="muted">Clears lessons, XP and streak on this device.</p></div><button class="btn danger" id="reset">Reset progress</button></div>`;
     }
 
