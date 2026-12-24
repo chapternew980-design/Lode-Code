@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lode-Code</title>
+    <link rel="stylesheet" href="extras.css">
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+    <!-- SECTION 1: WELCOME -->
+    <section id="se1" class="se1">
+        <div id="snow" aria-hidden="true"></div>
+        <div class="holiday-logo">
+            <span class="logo-symbol">&lt;/&gt;</span>
+            <span class="logo-name">Lode-Code</span>
+            <span class="santa-hat" aria-hidden="true"></span>
+        </div>
+
+        <h1>Lode-Code<br>Your journey into coding starts here</h1>
+        <p>Our site is an MVP. You can start exploring and using our services now, with more updates coming soon.</p>
+
+        <div class="holiday-card">
+            <div class="holiday-content">
+                <span class="holiday-icon">❄</span>
+                <div>
+                    <h2>Happy Holidays!</h2>
+                    <p>Wishing our learners a joyful Christmas and a wonderful season of learning.</p>
+                    <span class="holiday-signature">From the Lode-Code team</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="holiday-card c1">
+            <div class="holiday-content">
+                <span class="holiday-icon">&lt;/&gt;</span>
+                <div>
+                    <h2>What Lode-Code provides</h2>
+                    <p>• Web development</p>
+                    <p>• Language learning</p>
+                    <p>• Teacher and student interactions</p>
+                </div>
+            </div>
+        </div>
+
+        <button class="start" id="start">Start</button>
+    </section>
+
+    <!-- SECTION 2: LEARNING CATEGORIES -->
+    <section id="se2" class="se2" hidden>
+        <div class="from">
+            <h1>We need some information.</h1>
+            <h2>What would you like to learn?</h2>
+            <div><span class="learning-card"><h3>Web development</h3><p>Learn web development with our step-by-step lessons.</p><button id="web">Next</button></span></div>
+            <div><span class="learning-card"><h3>Language</h3><p>Learn new languages every day without skipping a streak.</p><button id="lang">Next</button></span></div>
+            <button class="back-btn" data-target="se1">Back</button>
+        </div>
+    </section>
+
+    <!-- SECTION 3: WEB DEVELOPMENT -->
+    <section id="web-cards" class="se2" hidden>
+        <div class="from">
+            <h2>Tip</h2>
+            <p>We're soon adding a feature in which you can interact with people, share your code, and help each other with teachers.</p>
+            <div><span class="learning-card"><h3>Preview</h3><p>HTML, CSS, and JavaScript all together.</p><button data-course="Preview">Start</button></span></div>
+            <div><span class="learning-card"><h3>All in one</h3><p>HTML, CSS, and JS lessons.</p><button data-course="All in one">Next</button></span></div>
+            <div><span class="learning-card"><h3>HTML</h3><p>HTML lessons.</p><button data-course="HTML">Next</button></span></div>
+            <div><span class="learning-card"><h3># CSS</h3><p>CSS lessons.</p><button data-course="CSS">Next</button></span></div>
+            <div><span class="learning-card"><h3>{ } JS</h3><p>JavaScript lessons.</p><button data-course="JavaScript">Next</button></span></div>
+            <button class="back-btn" data-target="se2">Back</button>
+        </div>
+    </section>
+
+    <!-- SECTION 4: LANGUAGES -->
+    <section id="lang-cards" class="se2" hidden>
+        <div class="from">
+            <h2>Improve your soft skills.</h2>
+            <div><span class="learning-card"><h3>English</h3><p>Learn English or just improve it.</p><button id="english-page">Next</button></span></div>
+            <div><span class="learning-card"><h3>Spanish</h3><p>Click start. It's a lot of fun.</p><button id="spanish-btn">Next</button></span></div>
+            <div><span class="learning-card"><h3>Arabic</h3><p>Learn Arabic.</p><button id="arabic-btn">Next</button></span></div>
+            <button class="back-btn" data-target="se2">Back</button>
+        </div>
+    </section>
+
+    <!-- SECTION 5: ENGLISH -->
+    <section id="english" hidden><div class="from"><h2>English is not available yet.</h2><button class="back-btn" data-target="lang-cards">Back</button></div></section>
+
+    <!-- SPANISH PAGE (full screen) -->
+    <section id="spanish-page" hidden>
+        <div class="top"><div class="top-in">
+            <div class="top-left">
+                <button class="btn" id="spanish-exit" type="button">← Back</button>
+                <span class="brand">Español Path</span>
+            </div>
+            <nav class="nav" id="nav"><a href="#home">Home</a><a href="#map">Map</a><a href="#settings">Settings</a></nav>
+        </div></div>
+        <main class="page" id="app"></main>
+        <div id="tr-root" hidden>
+            <section class="card tr" id="tr" role="dialog" aria-label="Translator" hidden>
+                <div class="row"><h3>Translator</h3><button class="btn" id="tr-x">Close</button></div>
+                <div class="seg" id="tr-dir"><button data-d="en" aria-pressed="true">To English</button><button data-d="es" aria-pressed="false">To Spanish</button></div>
+                <textarea id="tr-in" placeholder="Type a word or sentence"></textarea>
+                <div class="row"><button class="btn" id="tr-say" hidden>Listen to Spanish</button><button class="btn primary" id="tr-go">Translate</button></div>
+                <p id="tr-out"></p><p class="muted" id="tr-note"></p>
+            </section>
+            <div class="fab"><button class="btn primary" id="tr-open">Translate</button></div>
+        </div>
+    </section>
+
+    <!-- SECTION 7: ARABIC -->
+    <section id="arabic" hidden><div class="from"><h2>Arabic is not available yet.</h2><button class="back-btn" data-target="lang-cards">Back</button></div></section>
+
+    <!-- SECTION 8: COURSE PLACEHOLDER -->
+    <section id="course-page" hidden><div class="from"><h2 id="course-title"></h2><p>This course is not available yet.</p><button class="back-btn" data-target="web-cards">Back</button></div></section>
+
+    <!-- TUTOR WORKSPACE -->
+    <section id="hold" hidden>
+        <div id="lesson">
+            <div id="lesson-controls">
+                <button id="close-lesson" type="button" title="Back to web courses">↩ Back</button>
+                <button id="run-btn" type="button" title="Toggle live preview">▷ Run</button>
+            </div>
+            <div id="workspace">
+                <aside id="sidebar" class="collapsed">
+                    <button id="side-btn" type="button" title="Toggle sidebar">◨</button>
+                    <div class="sidebar-content">
+                        <h3>Lessons</h3>
+                        <div id="plain-lessons"><p>Lesson 1: Intro</p><p>Lesson 2: Flexbox</p></div>
+                        <div id="tutor-lessons" class="hidden"><div id="lesson-list"></div><p id="lesson-note"></p></div>
+                    </div>
+                </aside>
+                <div class="splitter hidden" id="split-sidebar"></div>
+                <section id="editor-pane">
+                    <div id="line-numbers" class="collapsed">1</div>
+                    <div class="editor-surface" id="editor-surface">
+                        <pre id="highlight-layer" aria-hidden="true"><code></code></pre>
+                        <textarea id="lesson-text" spellcheck="false"></textarea>
+                        <div id="tutor-progress" class="hidden"><div id="tutor-progress-fill"></div></div>
+                        <div id="tutor-msg"></div>
+                    </div>
+                </section>
+                <div class="splitter hidden" id="split-preview"></div>
+                <section id="preview-pane" class="collapsed"><iframe id="live-preview"></iframe></section>
+            </div>
+        </div>
+    </section>
+
+    <div id="snap-indicator"></div>
+
+    <!-- AI ASSISTANT, available outside language pages -->
+    <button id="bot-btn" type="button" aria-label="Open AI assistant">AI</button>
+    <div id="cat" style="display:none">
+        <div id="chat">
+            <div class="resizer resizer-left" data-dir="left"></div><div class="resizer resizer-right" data-dir="right"></div>
+            <div class="resizer resizer-bottom" data-dir="bottom"></div><div class="resizer resizer-bl" data-dir="bottom-left"></div>
+            <div class="resizer resizer-br" data-dir="bottom-right"></div>
+            <div id="chat-header">
+                <h1>Start chatting right away!</h1>
+                <button id="chat-settings" type="button" aria-label="Settings">
+                    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+                </button>
+            </div>
+            <div id="messages"></div>
+            <div id="texting">
+                <button id="mic" type="button" aria-label="Microphone" aria-pressed="false"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button>
+                <textarea name="text-chat" id="text-chat" placeholder="Type a message..."></textarea>
+                <button id="send" type="button" aria-label="Send"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            </div>
+        </div>
+    </div>
+ 
+    <script src="index.js"></script>
+    <script src="extras.js"></script>
+</body>
+</html>
