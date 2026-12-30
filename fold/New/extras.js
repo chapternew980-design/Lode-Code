@@ -1041,7 +1041,7 @@ h1 {
 
         if (b.id === 'draw') {
             return void (
-                location.href = 'https://chapternew980-design.github.io/Challenge'
+                location.href = 'https://chapternew980-design.github.io/Draw/'
             );
         }
 
